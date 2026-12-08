@@ -1,4 +1,4 @@
-cd /d D:\lost-and-found\databaseUSE lost_and_found;
+USE lost_and_found;
 
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS found_items;
