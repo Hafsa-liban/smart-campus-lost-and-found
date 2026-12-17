@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus Lost & Found System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <span>🔍</span>
+        </div>
+
+        <h1>Smart Campus</h1>
+        <h2>Lost &amp; Found System</h2>
+
+        <p>Welcome Back!</p>
+        <p>Sign in using your university email.</p>
+
+        <div id="message" class="message" role="alert" hidden></div>
+
+        <form id="loginForm">
+            <label for="email">University Email</label>
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your university email"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <p class="switch-link">Don't have an account? <a href="register.html">Create one</a></p>
+
+        <footer>
+            Developed by Skill Up
+        </footer>
+
+    </div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
