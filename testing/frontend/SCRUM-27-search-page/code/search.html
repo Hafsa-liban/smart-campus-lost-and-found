@@ -1,0 +1,119 @@
+ <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Items | Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="lost-page">
+
+    <main class="lost-container">
+
+        <header>
+
+            <h1>Smart Campus</h1>
+
+            <h2>Lost & Found System</h2>
+
+            <p>Search for Lost and Found Items</p>
+
+        </header>
+
+        <section class="search-section">
+
+            <h3>Find an Item</h3>
+
+            <label for="searchInput">Search by Item Name</label>
+
+            <input
+
+                type="text"
+
+                id="searchInput"
+
+                placeholder="e.g. Black wallet, phone, keys">
+
+            <label for="categoryFilter">Filter by Category</label>
+
+            <select id="categoryFilter">
+
+                <option value="all">All Categories</option>
+
+                <option value="Electronics">Electronics</option>
+
+                <option value="Documents">Documents</option>
+
+                <option value="Clothing">Clothing</option>
+
+                <option value="Keys">Keys</option>
+
+                <option value="Bags">Bags</option>
+
+                <option value="Other">Other</option>
+
+            </select>
+
+            <label for="typeFilter">Item Type</label>
+
+            <select id="typeFilter">
+
+                <option value="all">Lost and Found</option>
+
+                <option value="Lost">Lost Items</option>
+
+                <option value="Found">Found Items</option>
+
+            </select>
+
+            <div class="search-buttons">
+
+            <button type="button" id="searchButton">
+
+                Search Items
+
+            </button>
+
+            <button type="button" id="resetButton">
+
+                Reset Filters
+
+            </button>
+
+            </div>
+
+        </section>
+
+        <section class="results-section">
+
+            <h3>Search Results</h3>
+
+            <div id="resultsContainer">
+
+                <p>Enter your search details to find items.</p>
+
+            </div>
+
+        </section>
+
+        <footer>
+
+            Developed by Skill Up
+
+        </footer>
+
+    </main>
+
+    <script src="search.js"></script>
+
+</body>
+
+</html>          

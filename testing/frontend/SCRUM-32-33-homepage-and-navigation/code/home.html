@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="home.pageTitle">Smart Campus Lost & Found | OSTİM Technical University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home-page">
+
+    <!-- Navigation -->
+    <header class="home-header">
+        <div class="home-logo">
+            <img src="images/ostim-logo.png" alt="OSTİM Technical University Logo" data-i18n-alt="common.logoAlt">
+            <div>
+                <h3 data-i18n="common.university">OSTİM Technical University</h3>
+                <p data-i18n="common.appName">Smart Campus Lost & Found</p>
+            </div>
+        </div>
+
+        <nav class="home-nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+            <a href="home.html" class="active" aria-current="page" data-i18n="nav.home">Home</a>
+            <a href="search.html" data-i18n="nav.search">Search Items</a>
+            <a href="lost-item.html" data-i18n="nav.reportLost">Report Lost Item</a>
+            <a href="found-item.html" data-i18n="nav.reportFound">Report Found Item</a>
+
+            <select class="lang-select" data-lang-select
+                    aria-label="Select language" data-i18n-aria-label="lang.label">
+                <option value="en" lang="en">English</option>
+                <option value="tr" lang="tr">Türkçe</option>
+            </select>
+
+            <a href="index.html" class="login-link" data-i18n="nav.signIn">Sign In</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="home-hero">
+            <div class="hero-content">
+                <h1 data-i18n="home.heroTitle">Lost Something? Found Something?</h1>
+                <p data-i18n="home.heroText">
+                    Welcome to the Smart Campus Lost & Found System.
+                    Helping students reconnect with their lost belongings
+                    across campus.
+                </p>
+
+                <!-- Real search box: sends the typed words to search.html?q=... (Enter also submits) -->
+                <form class="hero-search" action="search.html" method="get" role="search">
+                    <label for="heroSearchInput" class="visually-hidden"
+                           data-i18n="home.searchLabel">Search lost and found items</label>
+                    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="search" id="heroSearchInput" name="q"
+                           placeholder="Search items…"
+                           data-i18n-placeholder="home.searchPlaceholder"
+                           autocomplete="off" maxlength="100">
+                    <button type="submit" class="hero-search-button"
+                            data-i18n="home.searchButton">Search</button>
+                </form>
+
+                <div class="hero-buttons">
+                    <a href="lost-item.html" class="lost-button" data-i18n="nav.reportLost">
+                        Report Lost Item
+                    </a>
+
+                    <a href="found-item.html" class="found-button" data-i18n="nav.reportFound">
+                        Report Found Item
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="images/campus.webp" alt="University campus" data-i18n-alt="home.campusAlt">
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2 data-i18n="home.howTitle">How It Works</h2>
+
+            <div class="steps-container">
+                <div class="step-card">
+                    <h3 data-i18n="home.step1Title">01. Report</h3>
+                    <p data-i18n="home.step1Text">Report an item you have lost or found on campus.</p>
+                </div>
+
+                <div class="step-card">
+                    <h3 data-i18n="home.step2Title">02. Search</h3>
+                    <p data-i18n="home.step2Text">Search through reported items to find a match.</p>
+                </div>
+
+                <div class="step-card">
+                    <h3 data-i18n="home.step3Title">03. Recover</h3>
+                    <p data-i18n="home.step3Text">Reconnect with the owner and recover the item.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Items -->
+        <section class="recent-items">
+            <h2 data-i18n="home.recentTitle">Recently Reported Items</h2>
+            <p data-i18n="home.recentText">Explore recently reported lost and found belongings.</p>
+
+            <div class="recent-items-container" id="recentItems">
+                <div class="empty-state">
+                    <svg class="empty-state-icon" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true">
+                        <path d="M3 13l2.5-7.5A2 2 0 0 1 7.4 4h9.2a2 2 0 0 1 1.9 1.5L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                              fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M3 13h5l1.5 2.5h5L16 13h5" fill="none" stroke="currentColor"
+                              stroke-width="1.6" stroke-linejoin="round"/>
+                    </svg>
+                    <h3 data-i18n="home.emptyTitle">No items reported yet</h3>
+                    <p data-i18n="home.emptyText">
+                        Newly reported lost and found items will appear here.
+                        Lost something? Report it so others can help you find it.
+                    </p>
+                </div>
+            </div>
+
+            <a href="search.html" class="view-all-button" data-i18n="home.viewAll">
+                View All Items
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="home-footer">
+        <h3 data-i18n="common.appName">Smart Campus Lost & Found</h3>
+        <p data-i18n="common.university">OSTİM Technical University</p>
+        <p data-i18n="common.developedBy">Developed by Skill Up</p>
+    </footer>
+
+    <script src="i18n.js"></script>
+</body>
+</html>

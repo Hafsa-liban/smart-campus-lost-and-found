@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Smart Campus Lost & Found System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            <span>🔍</span>
+        </div>
+
+        <h1>Smart Campus</h1>
+        <h2>Lost &amp; Found System</h2>
+
+        <p>Create Account</p>
+        <p>Only @ostimteknik.edu.tr emails can register.</p>
+
+        <div id="message" class="message" role="alert" hidden></div>
+
+        <form id="registerForm">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+            <label for="email">University Email</label>
+            <input type="email" id="email" placeholder="Enter your university email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Choose a password" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Repeat your password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p class="switch-link">Already have an account? <a href="index.html">Sign in</a></p>
+
+        <footer>
+            Developed by Skill Up
+        </footer>
+
+    </div>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

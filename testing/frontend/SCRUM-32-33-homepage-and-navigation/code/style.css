@@ -1,0 +1,989 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #14213D;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login container */
+.login-container {
+    background :#fcf7f7 ;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.015);
+}
+
+/* Website heading */
+h1 {
+    color: #14213D;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #2EC4B6;
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+p:first-of-type {
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Form styling */
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #14213D;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d1dce5;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #ffffff;
+    transition: 0.3s;
+
+}
+
+input:focus {
+    outline: none;
+    border-color: #2EC4B6;
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.15);
+
+}
+
+/* Sign in button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2EC4B6;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #20A99d;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #2EC4B6;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+/* LOST ITEM REPORTING PAGE */
+
+.lost-page {
+    display: block;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #14213D;
+}
+
+.lost-container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #F7F9FC;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.lost-container header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lost-container h1 {
+    color: #14213D;
+}
+
+.lost-container h2 {
+    color: #2EC4B6;
+}
+
+.lost-container header p {
+    color: #64748B;
+    font-size: 17px;
+}
+
+.lost-container h3 {
+    color: #14213D;
+    margin-top: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #2EC4B6;
+}
+
+.lost-container label {
+    display: block;
+    color: #14213D;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.lost-container input:not([type="checkbox"]),
+.lost-container select,
+.lost-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #d1dce5;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.lost-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.lost-container input:focus,
+.lost-container select:focus,
+.lost-container textarea:focus {
+    outline: none;
+    border-color: #2EC4B6;
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.15);
+}
+
+.lost-container .agreement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.lost-container .agreement input {
+    width: auto;
+    margin: 0;
+}
+
+.lost-container .agreement label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.lost-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #2EC4B6;
+    color: #14213D;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lost-container button:hover {
+    background: #20A99D;
+}
+
+.lost-container button[type="reset"] {
+    background: #64748B;
+    color: white;
+}
+
+.lost-container footer {
+    text-align: center;
+    color: #64748B;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .lost-container {
+        padding: 22px;
+    }
+
+    .lost-page {
+        padding: 20px 10px;
+    }
+}
+/* =====================================================
+   Search and Filter page (search.html)
+   PASTE THIS AT THE VERY BOTTOM of your existing style.css.
+   It only styles search-page classes, so login, Lost and
+   Found pages are not affected.
+   ===================================================== */
+
+.search-section,
+.results-section {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(20, 33, 61, 0.08);
+    padding: 24px;
+    margin: 20px 0;
+}
+
+.search-section h3,
+.results-section h3 {
+    color: #14213D;              /* navy */
+    margin-bottom: 16px;
+}
+
+.search-section label {
+    display: block;
+    color: #14213D;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.search-section input,
+.search-section select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #14213D;
+    box-sizing: border-box;
+}
+
+.search-section input:focus,
+.search-section select:focus {
+    outline: none;
+    border-color: #2EC4B6;       /* mint */
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.25);
+}
+
+.search-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+#searchButton,
+#resetButton {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#searchButton {
+    background: #2EC4B6;         /* mint */
+    color: #14213D;              /* navy */
+    border: 2px solid #2EC4B6;
+}
+
+#searchButton:hover {
+    background: #20A99D;
+    border-color: #20A99D;
+}
+
+#resetButton {
+    background: #ffffff;
+    color: #14213D;
+    border: 2px solid #14213D;
+}
+
+#resetButton:hover {
+    background: #14213D;
+    color: #ffffff;
+}
+
+.result-count {
+    color: #64748B;
+    margin-bottom: 12px;
+}
+
+#resultsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2EC4B6;
+    border-radius: 10px;
+    padding: 16px;
+    color: #14213D;
+}
+
+.item-card h4 {
+    margin: 8px 0;
+    color: #14213D;
+}
+
+.item-card p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+}
+
+.item-description {
+    color: #64748B;
+}
+
+.item-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.badge-lost  { background: #14213D; }   /* navy */
+.badge-found { background: #2EC4B6; color: #14213D; }  /* mint */
+
+.no-results {
+    grid-column: 1 / -1;
+    color: #64748B;
+}
+
+/* ==============================
+   HOMEPAGE STYLING
+============================== */
+
+/* Homepage base: overrides the login-page body styles
+   (navy background, 20px padding, flex centering) */
+.home-page {
+    display: block;
+    min-height: 100vh;
+    width: 100%;
+    padding: 0;
+    background: #FFFFFF;
+}
+
+/* Undo the global p / h1 / h2 rules (centered, bold first paragraph)
+   on the homepage only. Kept first so the homepage rules below win. */
+.home-page p {
+    text-align: inherit;
+    font-size: 16px;
+    font-weight: normal;
+    color: #64748B;
+}
+
+.home-page h1,
+.home-page h2 {
+    text-align: inherit;
+}
+
+.home-header {
+    background-color: #14213D;
+    color: #FFFFFF;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.home-logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+}
+
+.home-logo h3 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.home-logo p {
+    font-size: 13px;
+    margin: 4px 0 0;
+    color: #2EC4B6;
+}
+
+.home-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.home-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.home-nav a:hover {
+    color: #2EC4B6;
+}
+
+/* Active page (Home) */
+.home-nav a.active {
+    color: #2EC4B6;
+    font-weight: bold;
+    box-shadow: inset 0 -2px 0 #2EC4B6;
+    border-radius: 0;
+}
+
+/* Sign In: solid mint button with navy text (7.4:1 contrast) */
+.home-nav .login-link {
+    background: #2EC4B6;
+    color: #14213D;
+    font-weight: bold;
+    padding: 10px 22px;
+    margin-left: 10px;
+    border: 2px solid #2EC4B6;
+}
+
+/* Previously the text turned mint on a mint background on hover */
+.home-nav .login-link:hover {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #14213D;
+}
+
+/* Visible keyboard focus for all homepage links */
+.home-page a:focus-visible {
+    outline: 3px solid #2EC4B6;
+    outline-offset: 3px;
+}
+
+/* Language selector (English / Türkçe) */
+.lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    margin-left: 10px;
+    padding: 8px 32px 8px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #FFFFFF;
+    background-color: transparent;
+    /* white chevron arrow */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-size: 11px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.lang-select:hover {
+    border-color: #2EC4B6;
+}
+
+.lang-select:focus-visible {
+    outline: 3px solid #2EC4B6;
+    outline-offset: 3px;
+}
+
+/* Dropdown list: navy text on white so options stay readable */
+.lang-select option {
+    color: #14213D;
+    background: #FFFFFF;
+}
+
+/* Hero section */
+
+.home-hero {
+    background: #F7F9FC;
+    padding: 65px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    color: #14213D;
+    font-size: clamp(28px, 2.5vw + 16px, 42px); /* scales smoothly from phone to desktop */
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #475569;     /* slightly darker grey for readability on the light background */
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Hero image */
+
+.hero-image {
+    flex: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 550px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* Search bar */
+
+.hero-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 550px;
+    background: white;
+    border: 2px solid #CBD5E1;
+    padding: 6px;
+    border-radius: 10px;
+    margin-top: 25px;
+    text-decoration: none;
+    color: #64748B;
+    gap: 10px;
+    box-shadow: 0 4px 14px rgba(20, 33, 61, 0.08);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.hero-search:hover {
+    border-color: #2EC4B6;
+}
+
+/* Mint ring while the user is typing */
+.hero-search:focus-within {
+    border-color: #2EC4B6;
+    box-shadow: 0 0 0 4px rgba(46, 196, 182, 0.25);
+}
+
+.search-icon {
+    flex-shrink: 0;
+    margin-left: 8px;
+    color: #14213D;
+}
+
+/* Text box: overrides the global login-page input styles */
+.hero-search input {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    padding: 10px 6px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: 16px;        /* 16px stops iPhones zooming in on tap */
+    font-family: inherit;
+    color: #14213D;
+}
+
+.hero-search input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;       /* the whole bar shows the focus ring instead */
+}
+
+.hero-search input::placeholder {
+    color: #64748B;
+    opacity: 1;
+}
+
+/* Search button: overrides the global login-page button styles */
+.hero-search .hero-search-button {
+    flex-shrink: 0;
+    width: auto;
+    padding: 11px 22px;
+    background: #2EC4B6;
+    color: #14213D;         /* navy on mint: 7.4:1 contrast */
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.hero-search .hero-search-button:hover {
+    background: #20A99D;    /* navy text still 5.5:1 on the darker mint */
+}
+
+.hero-search .hero-search-button:focus-visible {
+    outline: 3px solid #14213D;
+    outline-offset: 2px;
+}
+
+/* Hidden visually but read by screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Main buttons */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.lost-button,
+.found-button,
+.view-all-button {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.lost-button:hover,
+.found-button:hover,
+.view-all-button:hover {
+    transform: translateY(-2px);
+}
+
+.lost-button {
+    background: #14213D;
+    color: white;
+}
+
+.lost-button:hover,
+.view-all-button:hover {
+    background: #22325A;
+}
+
+.found-button {
+    background: #2EC4B6;
+    color: #14213D;     /* navy on mint: 7.4:1 contrast (white would be only 2.1:1) */
+}
+
+.found-button:hover {
+    background: #20A99D;
+}
+
+/* How it works */
+
+.how-it-works,
+.recent-items {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+.how-it-works {
+    background: #FFFFFF;
+}
+
+.how-it-works h2,
+.recent-items h2 {
+    color: #14213D;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.step-card {
+    background: #F7F9FC;
+    padding: 30px 20px;
+    border-radius: 12px;
+}
+
+.step-card h3 {
+    color: #14213D;
+}
+
+.step-card p {
+    color: #64748B;
+    line-height: 1.6;
+}
+
+/* Recent items */
+
+.recent-items {
+    background: #F7F9FC;
+}
+
+.recent-items-container {
+    margin: 25px 0;
+}
+
+/* Empty state (shown until items are loaded) */
+.empty-state {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    background: #FFFFFF;
+    border: 2px dashed #CBD5E1;
+    border-radius: 14px;
+}
+
+.empty-state-icon {
+    color: #2EC4B6;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: #14213D;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.view-all-button {
+    background: #14213D;
+    color: white;
+}
+
+/* Footer */
+
+.home-footer {
+    background: #14213D;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 0;      /* overrides global footer margin (removes gap) */
+    font-size: 16px;    /* overrides global footer 13px */
+}
+
+.home-footer p {
+    color: #DCE3EB;
+    margin-top: 8px;
+}
+
+/* Responsive design */
+
+/* Small laptops and tablets: navigation moves to its own row */
+@media (max-width: 1100px) {
+    .home-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .home-nav {
+        width: 100%;
+    }
+
+    .home-nav .lang-select {
+        margin-left: auto;      /* keeps language selector and Sign In on the right */
+    }
+
+    .home-nav .login-link {
+        margin-left: 8px;
+    }
+}
+
+/* Tablets (portrait): stack the hero */
+@media (max-width: 900px) {
+    .home-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 45px 6%;
+    }
+
+    .hero-search {
+        max-width: 100%;
+    }
+
+    .hero-image img {
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .home-header {
+        padding: 15px 5%;
+    }
+
+    /* Navigation becomes a 2-column grid of easy-to-tap buttons */
+    .home-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .home-nav a {
+        text-align: center;
+        padding: 11px 8px;
+        background: rgba(255, 255, 255, 0.06);
+    }
+
+    .home-nav a.active {
+        background: rgba(46, 196, 182, 0.15);
+        box-shadow: none;
+        border-radius: 6px;
+    }
+
+    /* Last row: language selector and Sign In side by side */
+    .home-nav .lang-select,
+    .home-nav .login-link {
+        margin-left: 0;
+    }
+
+    .home-nav .lang-select {
+        width: 100%;
+        padding: 11px 32px 11px 12px;
+        text-align: center;
+    }
+
+    .home-hero {
+        padding: 35px 5%;
+        gap: 30px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .hero-search {
+        gap: 6px;
+        padding: 5px;
+    }
+
+    .search-icon {
+        margin-left: 6px;
+    }
+
+    .hero-search input {
+        padding: 10px 4px;
+    }
+
+    .hero-search .hero-search-button {
+        padding: 11px 16px;
+    }
+
+    .hero-image img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .how-it-works,
+    .recent-items {
+        padding: 45px 5%;
+    }
+
+    .how-it-works h2,
+    .recent-items h2 {
+        font-size: 24px;
+    }
+
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+
+    .empty-state {
+        padding: 30px 18px;
+    }
+}
+
+/* Small phones (375px and below) */
+@media (max-width: 375px) {
+    .home-logo h3 {
+        font-size: 15px;
+    }
+
+    .home-logo img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .search-icon {
+        display: none;      /* gives the text box more room on small phones */
+    }
+
+    .hero-search input {
+        padding-left: 8px;
+    }
+}
+
