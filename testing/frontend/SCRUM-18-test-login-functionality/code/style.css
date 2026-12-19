@@ -1,0 +1,191 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #14213D;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login container */
+.login-container {
+    background: #F7F9FC;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Logo */
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #2EC4B6;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+
+/* Website heading */
+h1 {
+    color: #14213D;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #2EC4B6;
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+p {
+    text-align: center;
+    color: #64748B;
+    margin-bottom: 12px;
+}
+
+p:first-of-type {
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Form styling */
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #14213D;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d1dce5;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2EC4B6;
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.15);
+}
+
+/* Sign in button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2EC4B6;
+    color: #14213D;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #20A99D;
+}
+
+button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Error / success message box */
+.message {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    white-space: pre-line;
+}
+
+.message.error {
+    background: #fdecec;
+    color: #b42318;
+    border: 1px solid #f5c2c0;
+}
+
+.message.success {
+    background: #e6f7f5;
+    color: #0f766e;
+    border: 1px solid #a7e3dc;
+}
+
+.message[hidden] {
+    display: none;
+}
+
+/* Link to switch between Sign In and Create Account */
+.switch-link {
+    margin-top: 18px;
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.switch-link a {
+    color: #20A99D;
+    font-weight: bold;
+}
+
+/* Signed-in user details on home.html */
+.user-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+    margin: 20px 0 25px;
+    color: #14213D;
+}
+
+.user-info dt {
+    font-weight: bold;
+}
+
+.user-info dd {
+    word-break: break-all;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}

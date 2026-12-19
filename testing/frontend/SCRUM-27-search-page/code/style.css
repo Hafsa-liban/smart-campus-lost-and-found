@@ -1,0 +1,399 @@
+/* General page styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #14213D;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login container */
+.login-container {
+    background :#fcf7f7 ;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.015);
+}
+
+/* Website heading */
+h1 {
+    color: #14213D;
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: #2EC4B6;
+    text-align: center;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+p:first-of-type {
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Form styling */
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #14213D;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #d1dce5;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #ffffff;
+    transition: 0.3s;
+
+}
+
+input:focus {
+    outline: none;
+    border-color: #2EC4B6;
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.15);
+
+}
+
+/* Sign in button */
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2EC4B6;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: #20A99d;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+/* Mobile responsive design */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+.logo {
+    width: 65px;
+    height: 65px;
+    background: #2EC4B6;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+}
+/* LOST ITEM REPORTING PAGE */
+
+.lost-page {
+    display: block;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #14213D;
+}
+
+.lost-container {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #F7F9FC;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.lost-container header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lost-container h1 {
+    color: #14213D;
+}
+
+.lost-container h2 {
+    color: #2EC4B6;
+}
+
+.lost-container header p {
+    color: #64748B;
+    font-size: 17px;
+}
+
+.lost-container h3 {
+    color: #14213D;
+    margin-top: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #2EC4B6;
+}
+
+.lost-container label {
+    display: block;
+    color: #14213D;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.lost-container input:not([type="checkbox"]),
+.lost-container select,
+.lost-container textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid #d1dce5;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    box-sizing: border-box;
+}
+
+.lost-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.lost-container input:focus,
+.lost-container select:focus,
+.lost-container textarea:focus {
+    outline: none;
+    border-color: #2EC4B6;
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.15);
+}
+
+.lost-container .agreement {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.lost-container .agreement input {
+    width: auto;
+    margin: 0;
+}
+
+.lost-container .agreement label {
+    margin: 0;
+    font-weight: normal;
+}
+
+.lost-container button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #2EC4B6;
+    color: #14213D;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.lost-container button:hover {
+    background: #20A99D;
+}
+
+.lost-container button[type="reset"] {
+    background: #64748B;
+    color: white;
+}
+
+.lost-container footer {
+    text-align: center;
+    color: #64748B;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .lost-container {
+        padding: 22px;
+    }
+
+    .lost-page {
+        padding: 20px 10px;
+    }
+}
+/* =====================================================
+   Search and Filter page (search.html)
+   PASTE THIS AT THE VERY BOTTOM of your existing style.css.
+   It only styles search-page classes, so login, Lost and
+   Found pages are not affected.
+   ===================================================== */
+
+.search-section,
+.results-section {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(20, 33, 61, 0.08);
+    padding: 24px;
+    margin: 20px 0;
+}
+
+.search-section h3,
+.results-section h3 {
+    color: #14213D;              /* navy */
+    margin-bottom: 16px;
+}
+
+.search-section label {
+    display: block;
+    color: #14213D;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.search-section input,
+.search-section select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #ffffff;
+    color: #14213D;
+    box-sizing: border-box;
+}
+
+.search-section input:focus,
+.search-section select:focus {
+    outline: none;
+    border-color: #2EC4B6;       /* mint */
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.25);
+}
+
+.search-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+#searchButton,
+#resetButton {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#searchButton {
+    background: #2EC4B6;         /* mint */
+    color: #14213D;              /* navy */
+    border: 2px solid #2EC4B6;
+}
+
+#searchButton:hover {
+    background: #20A99D;
+    border-color: #20A99D;
+}
+
+#resetButton {
+    background: #ffffff;
+    color: #14213D;
+    border: 2px solid #14213D;
+}
+
+#resetButton:hover {
+    background: #14213D;
+    color: #ffffff;
+}
+
+.result-count {
+    color: #64748B;
+    margin-bottom: 12px;
+}
+
+#resultsContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.item-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #2EC4B6;
+    border-radius: 10px;
+    padding: 16px;
+    color: #14213D;
+}
+
+.item-card h4 {
+    margin: 8px 0;
+    color: #14213D;
+}
+
+.item-card p {
+    margin: 4px 0;
+    font-size: 0.95rem;
+}
+
+.item-description {
+    color: #64748B;
+}
+
+.item-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.badge-lost  { background: #14213D; }   /* navy */
+.badge-found { background: #2EC4B6; color: #14213D; }  /* mint */
+
+.no-results {
+    grid-column: 1 / -1;
+    color: #64748B;
+}

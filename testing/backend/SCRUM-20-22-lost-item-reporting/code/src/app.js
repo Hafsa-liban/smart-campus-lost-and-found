@@ -1,0 +1,27 @@
+// Builds the Express app: middleware, routes and error handling.
+const express = require('express');
+const cors = require('cors');
+
+const healthRoutes = require('./routes/health.routes');
+const authRoutes = require('./routes/auth.routes');
+const categoryRoutes = require('./routes/category.routes');
+const lostItemRoutes = require('./routes/lostItem.routes');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
+
+const app = express();
+
+// Allow the frontend to call this API, and read JSON request bodies.
+app.use(cors());
+app.use(express.json());
+
+// Routes
+app.use('/api/health', healthRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/lost-items', lostItemRoutes);
+
+// These must come after all routes.
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;

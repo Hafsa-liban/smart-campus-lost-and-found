@@ -1,0 +1,14 @@
+{
+  "name": "smart-campus-testing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright tests for the Smart Campus Lost & Found project (SCRUM tickets)",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.0.0"
+  }
+}

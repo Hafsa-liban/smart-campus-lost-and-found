@@ -1,0 +1,77 @@
+diff -ru --strip-trailing-cr original/src/services/admin.service.js fixed/src/services/admin.service.js
+--- original/src/services/admin.service.js	2026-12-16 20:04:09.000000000 +0000
++++ fixed/src/services/admin.service.js	2026-12-17 13:58:06.667541779 +0000
+@@ -122,10 +122,23 @@
+     );
+     if (rows.length === 0) throw httpError(404, 'Item not found');
+ 
++    // Claims point at items (item_claims foreign keys), so handle them first,
++    // otherwise MySQL refuses the delete and the admin gets a 500 error.
++    let claimsDeleted = 0;
++    if (kind === 'found') {
++      // A claim cannot exist without its found item: remove the claims too.
++      const [res] = await conn.query('DELETE FROM item_claims WHERE found_item_id = ?', [itemId]);
++      claimsDeleted = res.affectedRows;
++    } else {
++      // The claim is about a found item and stays; only the link to this lost report is removed.
++      await conn.query('UPDATE item_claims SET lost_item_id = NULL WHERE lost_item_id = ?', [itemId]);
++    }
++
+     await conn.query(`DELETE FROM ${k.table} WHERE id = ?`, [itemId]);
+-    await writeLog(conn, adminId, 'delete_item', k.targetType, itemId, `Deleted: ${rows[0].title}`);
++    const details = `Deleted: ${rows[0].title}` + (claimsDeleted ? ` (and ${claimsDeleted} claim(s))` : '');
++    await writeLog(conn, adminId, 'delete_item', k.targetType, itemId, details);
+ 
+-    return { id: itemId, kind, deleted: true };
++    return { id: itemId, kind, deleted: true, claims_deleted: claimsDeleted };
+   });
+ }
+ 
+@@ -256,4 +269,4 @@
+   inTransaction,
+   listLogs,
+   getStats,
+-};
+\ No newline at end of file
++};
+\ No newline at end of file
+diff -ru --strip-trailing-cr original/src/validators/admin.validator.js fixed/src/validators/admin.validator.js
+--- original/src/validators/admin.validator.js	2026-12-16 19:59:48.000000000 +0000
++++ fixed/src/validators/admin.validator.js	2026-12-17 13:58:06.672597338 +0000
+@@ -9,9 +9,20 @@
+   return typeof value === 'string' ? value.trim() : '';
+ }
+ 
++// ?status=a&status=b arrives as an array. Refuse it instead of silently
++// ignoring the filter (which would show every item).
++function checkOnce(query, names, errors) {
++  for (const name of names) {
++    if (Array.isArray(query[name]) || (query[name] !== undefined && typeof query[name] !== 'string')) {
++      errors.push(`The ${name} filter can only be given once`);
++    }
++  }
++}
++
+ // ?status=...&keyword=... on the item lists (both optional).
+ function validateListFilters(query, kind) {
+   const errors = [];
++  checkOnce(query, ['status', 'keyword'], errors);
+   const status = cleanText(query.status).toLowerCase();
+   const keyword = cleanText(query.keyword);
+ 
+@@ -26,6 +37,7 @@
+ // ?keyword=... on the user list (optional).
+ function validateKeyword(query) {
+   const errors = [];
++  checkOnce(query, ['keyword'], errors);
+   const keyword = cleanText(query.keyword);
+   if (keyword.length > 100) errors.push('Keyword must be at most 100 characters');
+   return { errors, keyword };
+@@ -62,4 +74,4 @@
+   validateStatusChange,
+   validateBlock,
+   parseId,
+-};
+\ No newline at end of file
++};
+\ No newline at end of file

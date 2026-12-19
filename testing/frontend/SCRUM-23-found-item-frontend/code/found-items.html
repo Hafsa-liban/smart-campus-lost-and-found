@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Found Items | Smart Campus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="lost-page">
+    <main class="lost-container">
+        <header>
+            <h1>Smart Campus</h1>
+            <h2>Lost &amp; Found System</h2>
+            <p>Search Found Items</p>
+            <nav class="page-links">
+                <a href="found-item.html">Report a Found Item</a>
+                <a href="home.html">Home</a>
+            </nav>
+        </header>
+
+        <section class="search-section">
+            <h3>Search and Filter</h3>
+            <form id="searchForm">
+                <label for="keyword">Keyword</label>
+                <input type="text" id="keyword" placeholder="e.g. wallet, iPhone, blue bag">
+
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter">
+                    <option value="">All categories</option>
+                    <option>Electronics</option>
+                    <option>Documents</option>
+                    <option>Clothing</option>
+                    <option>Keys</option>
+                    <option>Bags</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="locationFilter">Location</label>
+                <input type="text" id="locationFilter" placeholder="Building, room or campus area">
+
+                <label for="dateFrom">Found on or after</label>
+                <input type="date" id="dateFrom">
+
+                <div class="search-buttons">
+                    <button type="submit" id="searchButton">Search</button>
+                    <button type="reset" id="resetButton">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <div id="listMessage" class="message" hidden role="alert"></div>
+
+        <section class="results-section">
+            <h3>Found Items</h3>
+            <p class="result-count" id="resultCount">Loading...</p>
+            <div id="resultsContainer"></div>
+        </section>
+
+        <footer>Developed by Skill Up</footer>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="found-items.js"></script>
+</body>
+</html>

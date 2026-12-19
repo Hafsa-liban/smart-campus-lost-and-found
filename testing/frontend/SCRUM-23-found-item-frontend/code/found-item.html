@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Found Item | Smart Campus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="lost-page">
+    <main class="lost-container">
+        <header>
+            <h1>Smart Campus</h1>
+            <h2>Lost & Found System</h2>
+            <p>Report an Item You Have Found</p>
+            <nav class="page-links">
+                <a href="found-items.html">Search Found Items</a>
+                <a href="home.html">Home</a>
+            </nav>
+        </header>
+        <div id="formMessage" class="message" hidden role="alert"></div>
+        <form id="foundItemForm" novalidate>
+            <h3>About the Item</h3>
+            <label for="itemName">Item Name *</label>
+            <input type="text" id="itemName" required
+                   placeholder="e.g. Black wallet">
+            <label for="category">Category *</label>
+            <select id="category" required>
+                <option value="">Select a category</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Clothing</option>
+                <option>Keys</option>
+                <option>Bags</option>
+                <option>Other</option>
+            </select>
+            <label for="description">Description</label>
+            <textarea id="description"
+                placeholder="Color, brand, size or other details"></textarea>
+            <label for="photo">Upload Photo (Optional)</label>
+            <input type="file" id="photo" accept="image/png, image/jpeg, image/webp">
+            <img id="photoPreview" alt="Photo preview" hidden>
+            <h3>Where and When?</h3>
+            <label for="dateFound">Date Found *</label>
+            <input type="date" id="dateFound" required>
+            <label for="timeFound">Approximate Time</label>
+            <input type="time" id="timeFound">
+            <label for="location">Found Location *</label>
+            <input type="text" id="location" required
+                   placeholder="Building, room or campus area">
+            <h3>Contact Details</h3>
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" required
+                   placeholder="Enter your full name">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone"
+                   placeholder="e.g. +90 5XX XXX XX XX">
+            <label for="email">Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email">
+            <label for="studentId">Student / Staff ID</label>
+            <input type="text" id="studentId"
+                   placeholder="Enter your university ID">
+            <h3>Additional Information</h3>
+            <label for="extraDetails">Additional Details</label>
+            <textarea id="extraDetails"
+                placeholder="Where did you find the item? Any other useful information?"></textarea>
+            <div class="agreement">
+                <input type="checkbox" id="agreement" required>
+                <label for="agreement">
+                    I confirm this information is accurate.
+                </label>
+            </div>
+            <button type="submit" id="submitButton">Submit Found Item Report</button>
+            <button type="reset">Reset Form</button>
+        </form>
+        <footer>
+            Developed by Skill Up
+        </footer>
+    </main>
+    <script src="config.js"></script>
+    <script src="api.js"></script>
+    <script src="found-item.js"></script>
+</body>
+</html>
