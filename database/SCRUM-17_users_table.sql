@@ -20,8 +20,8 @@ CREATE TABLE users (
 );
 
 INSERT INTO users (full_name, email, student_id, phone, password_hash, role) VALUES
-  ('Leylo mohamed',    '230200001@ostimteknik.edu.tr', '230200001', '+90 555 000 0001', 'PLACEHOLDER_HASH', 'student'),
-  ('Mohamed Ali',   '230200002@ostimteknik.edu.tr', '230200002', '+90 555 000 0002', 'PLACEHOLDER_HASH', 'student'),
-  ('zakiya omar',     '230200003@ostimteknik.edu.tr', '230200003', NULL,               'PLACEHOLDER_HASH', 'student'),
-  ('Security Desk', 'security@ostimteknik.edu.tr',  NULL,        '+90 555 000 0099', 'PLACEHOLDER_HASH', 'staff'),
-  ('Admin User',    'admin@ostimteknik.edu.tr',     NULL,        NULL,               'PLACEHOLDER_HASH', 'admin');
+  ('Leylo mohamed',    '230200001@ostimteknik.edu.tr', '230200001', '+90 555 000 0001', '$2b$10$O8HRs5iouEs9NET4hOLuJ.AeQTa7SCjixshq/POmTI/WOdpy7Wrrm', 'student'),
+  ('Mohamed Ali',   '230200002@ostimteknik.edu.tr', '230200002', '+90 555 000 0002', '$2b$10$O8HRs5iouEs9NET4hOLuJ.AeQTa7SCjixshq/POmTI/WOdpy7Wrrm', 'student'),
+  ('zakiya omar',     '230200003@ostimteknik.edu.tr', '230200003', NULL,               '$2b$10$O8HRs5iouEs9NET4hOLuJ.AeQTa7SCjixshq/POmTI/WOdpy7Wrrm', 'student'),
+  ('Security Desk', 'security@ostimteknik.edu.tr',  NULL,        '+90 555 000 0099', '$2b$10$oBxyuPgW79ODJ9XS5IbsNeYJdeIXCtONtn/jn7lhVLgvlfDOi38DW', 'staff'),
+  ('Admin User',    'admin@ostimteknik.edu.tr',     NULL,        NULL,               '$2b$10$UeuraC5HQjZVEIe6L4/WX.UiVSclRKCrWb3LyZuh/Tqi1Il0i25wK', 'admin');

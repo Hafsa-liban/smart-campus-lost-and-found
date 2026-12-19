@@ -31,7 +31,8 @@ CREATE TABLE lost_items (
   location_lost VARCHAR(150)  NOT NULL,
   date_lost     DATETIME      NOT NULL,
   photo_url     VARCHAR(255)  NULL,
-  status        ENUM('open', 'found', 'closed') NOT NULL DEFAULT 'open',
+  status        ENUM('open', 'found', 'closed', 'expired') NOT NULL DEFAULT 'open',
+  expires_at    DATETIME      NOT NULL DEFAULT (CURRENT_TIMESTAMP + INTERVAL 30 DAY),
   created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
                               ON UPDATE CURRENT_TIMESTAMP,
@@ -43,6 +44,7 @@ CREATE TABLE lost_items (
   INDEX idx_lost_status   (status),
   INDEX idx_lost_date     (date_lost),
   INDEX idx_lost_category (category_id),
+  INDEX idx_lost_expires  (expires_at),
   FULLTEXT INDEX ft_lost_text (title, description)
 );
 
@@ -51,3 +53,5 @@ INSERT INTO lost_items (user_id, category_id, title, description, location_lost,
   (2, 2, 'Student ID card',        'Card belongs to Mohamed Ali, 230200002',     'Cafeteria',            '2026-12-02 12:15:00', 'open'),
   (3, 3, 'Keys with red keychain', 'Three keys on a red Galatasaray keychain',  'Engineering Building', '2026-12-03 09:00:00', 'open'),
   (1, 9, 'Blue water bottle',      'Stainless steel, has stickers on it',       'Gym',                  '2026-11-28 18:00:00', 'closed');
+
+UPDATE lost_items SET expires_at = NOW() + INTERVAL 2 DAY WHERE id = 3;
