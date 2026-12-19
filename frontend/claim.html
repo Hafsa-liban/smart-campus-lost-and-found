@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="claim.pageTitle">Claim an Item | Smart Campus Lost & Found</title>
+    <!-- Independent stylesheet: style.css is intentionally NOT loaded to avoid conflicts -->
+    <link rel="stylesheet" href="claim.css">
+</head>
+
+<body class="claim-page">
+
+    <a href="#claimMain" class="claim-skip-link" data-i18n="common.skipToMain">Skip to main content</a>
+
+    <!-- Header (matches the homepage look, but uses its own claim- classes) -->
+    <header class="claim-header">
+        <a href="home.html" class="claim-brand">
+            <img src="images/ostim-logo.png" alt="OSTİM Technical University Logo" data-i18n-alt="common.logoAlt" width="52" height="52">
+            <span>
+                <span class="claim-brand-title" data-i18n="common.university">OSTİM Technical University</span>
+                <span class="claim-brand-subtitle" data-i18n="common.appName">Smart Campus Lost & Found</span>
+            </span>
+        </a>
+
+        <nav class="claim-nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
+            <a href="home.html" data-i18n="nav.home">Home</a>
+            <a href="search.html" data-i18n="nav.search">Search Items</a>
+            <a href="claim.html" class="claim-nav-active" aria-current="page" data-i18n="nav.claim">Claim Item</a>
+            <a href="lost-item.html" data-i18n="nav.reportLost">Report Lost Item</a>
+            <a href="found-item.html" data-i18n="nav.reportFound">Report Found Item</a>
+            <select class="claim-lang-select" data-lang-select
+                    aria-label="Select language" data-i18n-aria-label="lang.label">
+                <option value="en" lang="en">English</option>
+                <option value="tr" lang="tr">Türkçe</option>
+            </select>
+            <a href="index.html" class="claim-nav-signin" data-i18n="nav.signIn">Sign In</a>
+        </nav>
+    </header>
+
+    <main id="claimMain" class="claim-main">
+
+        <!-- ===================== 1. FOUND ITEMS LISTING ===================== -->
+        <section id="claimListView" class="claim-view" aria-labelledby="claimListTitle">
+
+            <div class="claim-intro">
+                <h1 id="claimListTitle" tabindex="-1" data-i18n="claim.listTitle">Claim a Found Item</h1>
+                <p><span data-i18n="claim.introBefore">Browse items that have been found on campus. If one belongs to you,
+                    select </span><strong data-i18n="claim.introButton">Claim This Item</strong><span data-i18n="claim.introAfter"> and answer a few questions so
+                    staff can verify that you are the owner.</span></p>
+            </div>
+
+            <div class="claim-demo-banner" role="note">
+                <strong data-i18n="claim.demoLabel">Demo mode:</strong><span data-i18n="claim.demoText"> the items below are sample data for demonstration only.
+                Claims are not saved or sent anywhere.</span>
+            </div>
+
+            <!-- Filters -->
+            <form class="claim-filters" id="claimFilters" role="search" aria-label="Filter items" data-i18n-aria-label="claim.filtersLabel">
+                <div class="claim-field claim-filter-search">
+                    <label for="claimSearch" data-i18n="claim.search">Search</label>
+                    <input type="search" id="claimSearch" placeholder="Item name or location…" data-i18n-placeholder="claim.searchPlaceholder" autocomplete="off">
+                </div>
+
+                <div class="claim-field">
+                    <label for="claimCategory" data-i18n="claim.category">Category</label>
+                    <!-- Filled by categories.js; values are the English category names -->
+                    <select id="claimCategory" data-category-select="name">
+                        <option value="all" data-i18n="claim.allCategories">All categories</option>
+                    </select>
+                </div>
+
+                <div class="claim-field">
+                    <label for="claimStatus" data-i18n="claim.status">Status</label>
+                    <select id="claimStatus">
+                        <option value="all" data-i18n="claim.statusAll">Found and lost</option>
+                        <option value="Found" data-i18n="claim.statusFound">Found only</option>
+                        <option value="Lost" data-i18n="claim.statusLost">Lost only</option>
+                    </select>
+                </div>
+
+                <button type="reset" class="claim-btn claim-btn-ghost" id="claimResetFilters" data-i18n="claim.reset">Reset</button>
+            </form>
+
+            <p class="claim-results-count" id="claimResultsCount" aria-live="polite"></p>
+
+            <div class="claim-grid" id="claimGrid"></div>
+
+            <div class="claim-empty" id="claimEmpty" hidden>
+                <h2 data-i18n="claim.emptyTitle">No items match your search</h2>
+                <p data-i18n="claim.emptyText">Try a different word, or reset the filters to see all items.</p>
+                <button type="button" class="claim-btn claim-btn-primary" id="claimEmptyReset" data-i18n="claim.showAll">Show all items</button>
+            </div>
+        </section>
+
+        <!-- ===================== CLAIM WIZARD (steps 1–3) ===================== -->
+        <section id="claimWizardView" class="claim-view" hidden aria-labelledby="claimWizardTitle">
+
+            <button type="button" class="claim-back-link" id="claimBackToList">
+                <span aria-hidden="true">←</span> <span data-i18n="claim.backToList">Back to found items</span>
+            </button>
+
+            <h1 id="claimWizardTitle" class="claim-wizard-title">Claim this item</h1>
+
+            <!-- Selected item summary -->
+            <div class="claim-selected" id="claimSelectedItem"></div>
+
+            <!-- Progress steps -->
+            <ol class="claim-steps" id="claimSteps">
+                <li data-step="1"><span class="claim-step-number">1</span><span class="claim-step-label" data-i18n="claim.step1Label">Your details</span></li>
+                <li data-step="2"><span class="claim-step-number">2</span><span class="claim-step-label" data-i18n="claim.step2Label">Verify ownership</span></li>
+                <li data-step="3"><span class="claim-step-number">3</span><span class="claim-step-label" data-i18n="claim.step3Label">Review &amp; submit</span></li>
+            </ol>
+
+            <!-- Step 1: Claim form -->
+            <form id="claimDetailsForm" class="claim-card claim-step-panel" data-panel="1" novalidate>
+                <h2 class="claim-step-title" tabindex="-1" data-i18n="claim.step1Title">Step 1 of 3: Your details</h2>
+                <p class="claim-step-help" data-i18n="claim.allRequired">All fields are required.</p>
+
+                <div class="claim-error-summary" role="alert" hidden></div>
+
+                <div class="claim-form-grid">
+                    <div class="claim-field">
+                        <label for="claimFullName" data-i18n="claim.fullName">Full name</label>
+                        <input type="text" id="claimFullName" name="fullName" autocomplete="name" maxlength="80"
+                               aria-describedby="claimFullNameError">
+                        <p class="claim-error" id="claimFullNameError"></p>
+                    </div>
+
+                    <div class="claim-field">
+                        <label for="claimStudentId" data-i18n="claim.studentId">Student ID</label>
+                        <input type="text" id="claimStudentId" name="studentId" inputmode="numeric" maxlength="12"
+                               aria-describedby="claimStudentIdHint claimStudentIdError">
+                        <p class="claim-hint" id="claimStudentIdHint" data-i18n="claim.studentIdHint">Numbers only, as shown on your student card.</p>
+                        <p class="claim-error" id="claimStudentIdError"></p>
+                    </div>
+
+                    <div class="claim-field">
+                        <label for="claimEmail" data-i18n="claim.email">University email</label>
+                        <input type="email" id="claimEmail" name="email" autocomplete="email" maxlength="100"
+                               placeholder="name@ostimteknik.edu.tr"
+                               aria-describedby="claimEmailHint claimEmailError">
+                        <p class="claim-hint" id="claimEmailHint" data-i18n="claim.emailHint">Must end with @ostimteknik.edu.tr</p>
+                        <p class="claim-error" id="claimEmailError"></p>
+                    </div>
+
+                    <div class="claim-field">
+                        <label for="claimPhone" data-i18n="claim.phone">Phone number</label>
+                        <input type="tel" id="claimPhone" name="phone" autocomplete="tel" maxlength="20"
+                               placeholder="+90 5XX XXX XX XX" aria-describedby="claimPhoneError">
+                        <p class="claim-error" id="claimPhoneError"></p>
+                    </div>
+
+                    <div class="claim-field claim-field-full">
+                        <label for="claimExplanation" data-i18n="claim.explanation">Why does this item belong to you?</label>
+                        <textarea id="claimExplanation" name="explanation" rows="4" maxlength="500"
+                                  placeholder="For example: when and where you lost it, and how you recognise it."
+                                  data-i18n-placeholder="claim.explanationPlaceholder"
+                                  aria-describedby="claimExplanationHint claimExplanationError"></textarea>
+                        <p class="claim-hint" id="claimExplanationHint">
+                            <span data-i18n="claim.explanationHint">At least 20 characters.</span> <span id="claimExplanationCount">0</span>/500
+                        </p>
+                        <p class="claim-error" id="claimExplanationError"></p>
+                    </div>
+                </div>
+
+                <div class="claim-actions">
+                    <button type="button" class="claim-btn claim-btn-ghost" data-action="cancel" data-i18n="claim.cancel">Cancel</button>
+                    <button type="submit" class="claim-btn claim-btn-primary" data-i18n="claim.continue">Continue to verification</button>
+                </div>
+            </form>
+
+            <!-- Step 2: Ownership verification (questions are generated per category) -->
+            <form id="claimVerifyForm" class="claim-card claim-step-panel" data-panel="2" novalidate hidden>
+                <h2 class="claim-step-title" tabindex="-1" data-i18n="claim.step2Title">Step 2 of 3: Verify ownership</h2>
+                <p class="claim-step-help" data-i18n="claim.step2Help">
+                    Describe details that only the owner would know. These details are not shown on the
+                    listing, so accurate answers help staff confirm your claim. If you are unsure, write
+                    “Not sure”.
+                </p>
+
+                <div class="claim-error-summary" role="alert" hidden></div>
+
+                <div class="claim-form-grid" id="claimQuestions"></div>
+
+                <div class="claim-actions">
+                    <button type="button" class="claim-btn claim-btn-ghost" data-action="back">Back</button>
+                    <button type="submit" class="claim-btn claim-btn-primary" data-i18n="claim.reviewMyClaim">Review my claim</button>
+                </div>
+            </form>
+
+            <!-- Step 3: Review and submit -->
+            <form id="claimReviewForm" class="claim-card claim-step-panel" data-panel="3" novalidate hidden>
+                <h2 class="claim-step-title" tabindex="-1" data-i18n="claim.step3Title">Step 3 of 3: Review &amp; submit</h2>
+                <p class="claim-step-help" data-i18n="claim.step3Help">Check your information before submitting. Use “Edit” to make changes.</p>
+
+                <div class="claim-review" id="claimReview"></div>
+
+                <div class="claim-error-summary" role="alert" hidden></div>
+
+                <div class="claim-checkbox">
+                    <input type="checkbox" id="claimConfirm" aria-describedby="claimConfirmError">
+                    <label for="claimConfirm" data-i18n="claim.confirmLabel">
+                        I confirm that this information is true and that this item belongs to me.
+                        I understand that false claims may be reported to the university.
+                    </label>
+                </div>
+                <p class="claim-error" id="claimConfirmError"></p>
+
+                <div class="claim-actions">
+                    <button type="button" class="claim-btn claim-btn-ghost" data-action="back">Back</button>
+                    <button type="submit" class="claim-btn claim-btn-primary" data-i18n="claim.submit">Submit claim</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ===================== 5. CONFIRMATION ===================== -->
+        <section id="claimConfirmView" class="claim-view" hidden aria-labelledby="claimConfirmTitle">
+            <div class="claim-card claim-confirm">
+                <div class="claim-confirm-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="40" height="40">
+                        <circle cx="12" cy="7" r="1.6" fill="currentColor"/>
+                        <path d="M12 11v7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 id="claimConfirmTitle" tabindex="-1" data-i18n="claim.confirmTitle">Demo claim completed</h1>
+
+                <div class="claim-confirm-notice" role="note">
+                    <strong data-i18n="claim.confirmNoticeStrong">This is a demo. Your claim has not been saved or sent to the university.</strong><span data-i18n="claim.confirmNoticeText">
+                    No one at Lost &amp; Found will receive or review it, and the information you entered
+                    has not left this page.</span>
+                </div>
+
+                <p class="claim-confirm-text" id="claimConfirmText"></p>
+
+                <dl class="claim-confirm-details">
+                    <div>
+                        <dt data-i18n="claim.demoReference">Demo reference</dt>
+                        <dd><span class="claim-reference" id="claimReference"></span>
+                            <span class="claim-demo-tag" data-i18n="claim.notRealReference">Not a real reference</span></dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="claim.liveStatus">Status in the live system</dt>
+                        <dd><span class="claim-badge claim-badge-pending" data-i18n="claim.pendingReview">Pending Review</span>
+                            <span class="claim-demo-tag" data-i18n="claim.exampleOnly">Example only</span></dd>
+                    </div>
+                    <div>
+                        <dt data-i18n="claim.demoCompleted">Demo completed</dt>
+                        <dd id="claimSubmittedAt"></dd>
+                    </div>
+                </dl>
+
+                <div class="claim-next-steps">
+                    <h2 data-i18n="claim.nextTitle">When the system is live, what would happen next?</h2>
+                    <ol>
+                        <li data-i18n="claim.next1">Lost &amp; Found staff would review your verification answers.</li>
+                        <li data-i18n="claim.next2">You would be contacted by university email if more information were needed.</li>
+                        <li data-i18n="claim.next3">If your claim were approved, you would collect the item with your student card.</li>
+                    </ol>
+                </div>
+
+                <div class="claim-actions claim-actions-center">
+                    <button type="button" class="claim-btn claim-btn-primary" id="claimDone" data-i18n="claim.backToList">Back to found items</button>
+                    <a href="home.html" class="claim-btn claim-btn-ghost" data-i18n="claim.goHome">Go to homepage</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="claim-footer">
+        <p class="claim-footer-title" data-i18n="common.appName">Smart Campus Lost & Found</p>
+        <p data-i18n="common.university">OSTİM Technical University</p>
+        <p data-i18n="common.developedBy">Developed by Skill Up</p>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="categories.js"></script>
+    <script src="claim.js"></script>
+</body>
+</html>

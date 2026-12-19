@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="login.pageTitle">Smart Campus Lost & Found System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="login-container">
+        <div class="page-lang page-lang-card">
+            <select class="lang-select lang-select-light" data-lang-select
+                    aria-label="Select language" data-i18n-aria-label="lang.label">
+                <option value="en" lang="en">English</option>
+                <option value="tr" lang="tr">Türkçe</option>
+            </select>
+        </div>
+<div class="logo">
+
+    <span>⌕</span>
+
+</div>
+        <h1 data-i18n="common.smartCampus">Smart Campus</h1>
+
+        <h2 data-i18n="common.systemName">Lost & Found System</h2>
+
+        <p data-i18n="login.welcome">Welcome Back!</p>
+
+        <p data-i18n="login.intro">Sign in using your university email.</p>
+
+        <form id="loginForm">
+
+            <label for="email" data-i18n="login.emailLabel">University Email</label>
+
+            <input
+
+    type="email"
+
+    id="email"
+
+    placeholder="Enter your university email"
+
+    data-i18n-placeholder="login.emailPlaceholder"
+
+    pattern="[A-Za-z0-9._%+-]+@ostimteknik\.edu\.tr"
+
+    title="Please enter a valid university email address."
+
+    data-i18n-title="login.emailTitle"
+
+    required
+
+>
+
+            <label for="password" data-i18n="login.passwordLabel">Password</label>
+
+            <input type="password" id="password"
+
+                   placeholder="Enter your password" data-i18n-placeholder="login.passwordPlaceholder" required>
+
+            <button type="submit" data-i18n="login.submit">Sign In</button>
+
+        </form>
+
+        <footer data-i18n="common.developedBy">
+
+            Developed by Skill Up
+
+        </footer>
+
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

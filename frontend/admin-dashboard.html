@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Campus Lost & Found</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body class="ad-page">
+
+    <!-- Icon sprite (decorative icons, referenced with <use>) -->
+    <svg class="ad-sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.5"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></symbol>
+        <symbol id="i-lost" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v3M11 14h.01"/></symbol>
+        <symbol id="i-found" viewBox="0 0 24 24"><path d="M3.5 8L12 3.5 20.5 8v8L12 20.5 3.5 16z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+        <symbol id="i-claims" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></symbol>
+        <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.6.2 4.5 2.2 4.5 5"/></symbol>
+        <symbol id="i-reports" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+        <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/></symbol>
+        <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></symbol>
+        <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+        <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+        <symbol id="i-electronics" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></symbol>
+        <symbol id="i-id-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M13 10.5h5M13 13.5h3.5"/></symbol>
+        <symbol id="i-bags" viewBox="0 0 24 24"><path d="M6 8.5h12l-1 12H7z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/></symbol>
+        <symbol id="i-keys" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15.5 12v2.5"/></symbol>
+        <symbol id="i-clothing" viewBox="0 0 24 24"><path d="M8.5 3.5L4 6.5l2 4 2-1V20.5h8V9.5l2 1 2-4-4.5-3c-.5 1.5-1.8 2.5-3.5 2.5s-3-1-3.5-2.5z"/></symbol>
+        <symbol id="i-books" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M6 7l9-3.5L16.5 7"/><path d="M15.5 13.5h5"/></symbol>
+        <symbol id="i-jewelry" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="6"/><path d="M9.5 5.5l1-2h3l1 2L12 8.5z"/></symbol>
+        <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4v3h-4z"/><path d="M10 5.5c0 1.5-3 2.5-3 5v9a2 2 0 002 2h6a2 2 0 002-2v-9c0-2.5-3-3.5-3-5"/><path d="M7 13h10"/></symbol>
+        <symbol id="i-other" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1.1-1.5 2.3M12 16.5h.01"/></symbol>
+    </svg>
+
+    <a class="ad-skip-link" href="#adMain" data-i18n="common.skipToMain">Skip to main content</a>
+
+    <div class="ad-layout">
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="ad-sidebar" id="adSidebar" aria-label="Admin navigation" data-i18n-aria-label="admin.sidebarLabel">
+            <div class="ad-sidebar-top">
+                <a class="ad-brand" href="#dashboard" data-section="dashboard">
+                    <span class="ad-brand-logo"><img src="images/ostim-logo.png" alt="OSTİM Technical University" data-i18n-alt="common.university" width="120" height="49"></span>
+                    <span class="ad-brand-text">
+                        <span class="ad-brand-title" data-i18n="common.smartCampus">Smart Campus</span>
+                        <span class="ad-brand-subtitle" data-i18n="admin.brandSubtitle">Lost &amp; Found · Admin</span>
+                    </span>
+                </a>
+                <button type="button" class="ad-icon-btn ad-sidebar-close" id="adSidebarClose" aria-label="Close navigation menu" data-i18n-aria-label="admin.closeMenu">
+                    <svg aria-hidden="true"><use href="#i-close"/></svg>
+                </button>
+            </div>
+
+            <nav class="ad-nav" aria-label="Dashboard sections" data-i18n-aria-label="admin.navLabel">
+                <ul>
+                    <li><a href="#dashboard" data-section="dashboard"><svg aria-hidden="true"><use href="#i-dashboard"/></svg><span data-i18n="admin.section.dashboard">Dashboard</span></a></li>
+                    <li><a href="#lost-items" data-section="lost-items"><svg aria-hidden="true"><use href="#i-lost"/></svg><span data-i18n="admin.section.lost-items">Lost Items</span></a></li>
+                    <li><a href="#found-items" data-section="found-items"><svg aria-hidden="true"><use href="#i-found"/></svg><span data-i18n="admin.section.found-items">Found Items</span></a></li>
+                    <li><a href="#claims" data-section="claims"><svg aria-hidden="true"><use href="#i-claims"/></svg><span data-i18n="admin.section.claims">Claims Management</span></a></li>
+                    <li><a href="#users" data-section="users"><svg aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="admin.section.users">Users</span></a></li>
+                    <li><a href="#reports" data-section="reports"><svg aria-hidden="true"><use href="#i-reports"/></svg><span data-i18n="admin.section.reports">Reports / Activity</span></a></li>
+                    <li><a href="#settings" data-section="settings"><svg aria-hidden="true"><use href="#i-settings"/></svg><span data-i18n="admin.section.settings">Settings</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="ad-sidebar-bottom">
+                <p class="ad-sidebar-demo"><svg aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="admin.sidebarDemo">Demo interface with sample data. Not connected to the backend.</span></p>
+                <button type="button" class="ad-nav-logout" id="adLogout">
+                    <svg aria-hidden="true"><use href="#i-logout"/></svg><span data-i18n="admin.logout">Logout</span>
+                </button>
+            </div>
+        </aside>
+        <div class="ad-overlay" id="adOverlay" hidden></div>
+
+        <!-- ================= MAIN ================= -->
+        <div class="ad-main-wrap">
+            <header class="ad-header">
+                <button type="button" class="ad-icon-btn ad-menu-btn" id="adMenuBtn" aria-label="Open navigation menu" data-i18n-aria-label="admin.openMenu" aria-controls="adSidebar" aria-expanded="false">
+                    <svg aria-hidden="true"><use href="#i-menu"/></svg>
+                </button>
+
+                <div class="ad-header-titles">
+                    <p class="ad-welcome" data-i18n="admin.welcome">Welcome back, Administrator</p>
+                    <h1 data-i18n="admin.title">Admin Dashboard</h1>
+                    <p class="ad-date"><svg aria-hidden="true"><use href="#i-calendar"/></svg><time id="adToday"></time></p>
+                </div>
+
+                <div class="ad-header-search" role="search">
+                    <label for="adGlobalSearch" class="ad-visually-hidden" data-i18n="admin.globalSearchLabel">Search items, claims and users</label>
+                    <svg aria-hidden="true"><use href="#i-search"/></svg>
+                    <input type="search" id="adGlobalSearch" placeholder="Search items, claims, users…" data-i18n-placeholder="admin.globalSearchPlaceholder" autocomplete="off"
+                           aria-controls="adSearchResults" aria-expanded="false">
+                    <div class="ad-search-results" id="adSearchResults" hidden>
+                        <p class="ad-search-status" id="adSearchStatus" aria-live="polite"></p>
+                        <ul id="adSearchList"></ul>
+                    </div>
+                </div>
+
+                <div class="ad-header-actions">
+                    <select class="ad-lang-select" id="adLangSelect" data-lang-select
+                            aria-label="Select language" data-i18n-aria-label="lang.label">
+                        <option value="en" lang="en">English</option>
+                        <option value="tr" lang="tr">Türkçe</option>
+                    </select>
+                    <div class="ad-popover-wrap">
+                        <button type="button" class="ad-icon-btn ad-bell" id="adBellBtn" aria-haspopup="true" aria-expanded="false" aria-controls="adNotifications">
+                            <svg aria-hidden="true"><use href="#i-bell"/></svg>
+                            <span class="ad-bell-badge" id="adBellBadge" aria-hidden="true"></span>
+                            <span class="ad-visually-hidden" id="adBellLabel">Notifications</span>
+                        </button>
+                        <div class="ad-popover ad-notifications" id="adNotifications" role="region" aria-labelledby="adNotifTitle" hidden>
+                            <div class="ad-popover-head">
+                                <h2 id="adNotifTitle" data-i18n="admin.notifications">Notifications</h2>
+                                <button type="button" class="ad-link-btn" id="adMarkAllRead" data-i18n="admin.markAllRead">Mark all as read</button>
+                            </div>
+                            <p class="ad-popover-note" data-i18n="admin.notifNote">Demo notifications. Real alerts need the backend.</p>
+                            <ul class="ad-notif-list" id="adNotifList"></ul>
+                        </div>
+                    </div>
+
+                    <div class="ad-popover-wrap">
+                        <button type="button" class="ad-profile-btn" id="adProfileBtn" aria-haspopup="true" aria-expanded="false" aria-controls="adProfileMenu">
+                            <span class="ad-avatar" aria-hidden="true">AD</span>
+                            <span class="ad-profile-text"><span class="ad-profile-name" data-i18n="admin.adminName">Administrator</span><span class="ad-profile-role" data-i18n="admin.office">Lost &amp; Found Office</span></span>
+                            <span class="ad-visually-hidden" data-i18n="admin.openProfile">Open profile menu</span>
+                        </button>
+                        <div class="ad-popover ad-profile-menu" id="adProfileMenu" hidden>
+                            <p class="ad-profile-menu-head"><strong data-i18n="admin.adminName">Administrator</strong><span data-i18n="admin.demoAccount">Demo account</span></p>
+                            <button type="button" class="ad-menu-item" data-goto="settings"><svg aria-hidden="true"><use href="#i-settings"/></svg><span data-i18n="admin.profileSettings">Profile &amp; settings</span></button>
+                            <button type="button" class="ad-menu-item" data-action="logout"><svg aria-hidden="true"><use href="#i-logout"/></svg><span data-i18n="admin.logout">Logout</span></button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="ad-main" id="adMain" tabindex="-1">
+                <div class="ad-demo-banner" role="note">
+                    <svg aria-hidden="true"><use href="#i-info"/></svg>
+                    <p><strong data-i18n="admin.banner.lead">Demo mode:</strong><span data-i18n="admin.banner.text1"> all figures, items, claims and users are fictional sample data.
+                    Navigation, search, filters and detail views work in the browser. Lost and found report management
+                    (editing, status changes, review decisions, archive, internal notes and matching) is stored
+                    </span><strong data-i18n="admin.banner.strong">only in this browser</strong><span data-i18n="admin.banner.text2">; it is not saved to a database or shared with other users. Actions marked
+                    </span>                    <span class="ad-backend-tag"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="admin.requiresBackend">Requires backend</span></span><span data-i18n="admin.banner.text3"> are not connected yet.</span></p>
+                </div>
+
+                <!-- ============ A. DASHBOARD ============ -->
+                <section class="ad-section" id="section-dashboard" data-section-panel="dashboard" aria-labelledby="h-dashboard">
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-dashboard" tabindex="-1" data-i18n="admin.overview">Overview</h2>
+                            <p data-i18n="admin.overviewText">A summary of lost and found activity across campus.</p>
+                        </div>
+                    </div>
+
+                    <ul class="ad-stats" aria-label="Key statistics (demo values)" data-i18n-aria-label="admin.statsLabel">
+                        <li class="ad-stat">
+                            <span class="ad-stat-icon ad-tone-lost"><svg aria-hidden="true"><use href="#i-lost"/></svg></span>
+                            <span class="ad-stat-body"><span class="ad-stat-label" data-i18n="admin.stat.lost">Total Lost Items</span><span class="ad-stat-value">128</span><span class="ad-stat-note" data-i18n="admin.demoValue">Demo value</span></span>
+                        </li>
+                        <li class="ad-stat">
+                            <span class="ad-stat-icon ad-tone-found"><svg aria-hidden="true"><use href="#i-found"/></svg></span>
+                            <span class="ad-stat-body"><span class="ad-stat-label" data-i18n="admin.stat.found">Found Items</span><span class="ad-stat-value">86</span><span class="ad-stat-note" data-i18n="admin.demoValue">Demo value</span></span>
+                        </li>
+                        <li class="ad-stat">
+                            <span class="ad-stat-icon ad-tone-pending"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+                            <span class="ad-stat-body"><span class="ad-stat-label" data-i18n="admin.stat.pending">Pending Claims</span><span class="ad-stat-value">14</span><span class="ad-stat-note" data-i18n="admin.demoValue">Demo value</span></span>
+                        </li>
+                        <li class="ad-stat">
+                            <span class="ad-stat-icon ad-tone-good"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+                            <span class="ad-stat-body"><span class="ad-stat-label" data-i18n="admin.stat.resolved">Resolved Claims</span><span class="ad-stat-value">72</span><span class="ad-stat-note" data-i18n="admin.demoValue">Demo value</span></span>
+                        </li>
+                    </ul>
+
+                    <div class="ad-dash-stack">
+                        <div class="ad-panel">
+                            <div class="ad-panel-head">
+                                <h3 data-i18n="admin.recentActivity">Recent Activity</h3>
+                                <a href="#reports" class="ad-link-btn" data-section="reports" data-i18n="admin.viewAllActivity">View all activity</a>
+                            </div>
+                            <div class="ad-table-wrap">
+                                <table class="ad-table">
+                                    <caption class="ad-visually-hidden" data-i18n="admin.recentCaption">Recently reported items (sample data)</caption>
+                                    <thead>
+                                        <tr><th scope="col" data-i18n="admin.col.item">Item</th><th scope="col" data-i18n="admin.col.category">Category</th><th scope="col" data-i18n="admin.col.type">Type</th><th scope="col" data-i18n="admin.col.date">Date</th><th scope="col" data-i18n="admin.col.location">Location</th><th scope="col" data-i18n="admin.col.status">Status</th><th scope="col"><span class="ad-visually-hidden" data-i18n="admin.col.actions">Actions</span></th></tr>
+                                    </thead>
+                                    <tbody id="adRecentBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="ad-panel">
+                            <div class="ad-panel-head">
+                                <h3 data-i18n="admin.attention">Claims Needing Attention</h3>
+                                <a href="#claims" class="ad-link-btn" data-section="claims" data-i18n="admin.openClaims">Open claims</a>
+                            </div>
+                            <ul class="ad-attention" id="adAttentionList"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ E. LOST ITEMS ============ -->
+                <section class="ad-section" id="section-lost-items" data-section-panel="lost-items" aria-labelledby="h-lost" hidden>
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-lost" tabindex="-1" data-i18n="admin.section.lost-items">Lost Items</h2>
+                            <p data-i18n="admin.lost.intro">Items that students have reported as lost. Open a report to review, edit, archive, link or annotate it.</p>
+                        </div>
+                    </div>
+                    <div class="ad-store-note" role="note">
+                        <svg aria-hidden="true"><use href="#i-info"/></svg>
+                        <p><strong data-i18n="admin.store.lead">Demo data:</strong><span data-i18n="admin.store.text"> changes to these reports are saved only in this browser (localStorage).
+                        They are not sent to a server, not stored in a database and not visible to other users.</span></p>
+                        <button type="button" class="ad-btn ad-btn-sm ad-btn-outline" data-action="reset-reports" data-i18n="admin.resetReports">Reset demo reports</button>
+                    </div>
+                    <p class="ad-review-bar" id="lostReview"></p>
+                    <div class="ad-panel">
+                        <form class="ad-toolbar" data-table="lost" role="search" aria-label="Filter lost items" data-i18n-aria-label="admin.filterLost">
+                            <div class="ad-field ad-field-grow">
+                                <label for="lostSearch" data-i18n="admin.search">Search</label>
+                                <input type="search" id="lostSearch" name="q" placeholder="Name, reference, category or location…" data-i18n-placeholder="admin.searchReportsPlaceholder" autocomplete="off">
+                            </div>
+                            <div class="ad-field">
+                                <label for="lostCategory" data-i18n="admin.col.category">Category</label>
+                                <select id="lostCategory" name="category" data-category-select="name"><option value="all" data-i18n="admin.options.categories.all">All categories</option></select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="lostStatus" data-i18n="admin.col.status">Status</label>
+                                <select id="lostStatus" name="status" data-options="lostStatuses"></select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="lostReviewFilter" data-i18n="admin.review">Review</label>
+                                <select id="lostReviewFilter" name="review" data-options="reviewStates"></select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="lostShow" data-i18n="admin.show">Show</label>
+                                <select id="lostShow" name="show">
+                                    <option value="current" data-i18n="admin.show.current">Current reports</option>
+                                    <option value="archived" data-i18n="admin.show.archived">Archived reports</option>
+                                    <option value="all" data-i18n="admin.show.all">All reports</option>
+                                </select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="lostSort" data-i18n="admin.sortBy">Sort by</label>
+                                <select id="lostSort" name="sort">
+                                    <option value="newest" data-i18n="admin.sort.newest">Newest first</option>
+                                    <option value="oldest" data-i18n="admin.sort.oldest">Oldest first</option>
+                                    <option value="name-asc" data-i18n="admin.sort.nameAsc">Item name A–Z</option>
+                                    <option value="name-desc" data-i18n="admin.sort.nameDesc">Item name Z–A</option>
+                                </select>
+                            </div>
+                            <div class="ad-field ad-field-date">
+                                <label for="lostFrom" data-i18n="admin.fromDate">From date</label>
+                                <input type="date" id="lostFrom" name="from">
+                            </div>
+                            <div class="ad-field ad-field-date">
+                                <label for="lostTo" data-i18n="admin.toDate">To date</label>
+                                <input type="date" id="lostTo" name="to">
+                            </div>
+                            <button type="reset" class="ad-btn ad-btn-ghost" data-i18n="admin.reset">Reset</button>
+                            <p class="ad-field-error ad-toolbar-error" id="lostDateError" role="alert" hidden></p>
+                        </form>
+                        <p class="ad-results-count" id="lostCount" aria-live="polite"></p>
+                        <div class="ad-table-wrap">
+                            <table class="ad-table">
+                                <caption class="ad-visually-hidden" data-i18n="admin.lostCaption">Lost items (sample data)</caption>
+                                <thead><tr><th scope="col" data-i18n="admin.col.item">Item</th><th scope="col" data-i18n="admin.col.category">Category</th><th scope="col" data-i18n="admin.col.location">Location</th><th scope="col" data-i18n="admin.col.reported">Reported</th><th scope="col" data-i18n="admin.col.status">Status</th><th scope="col"><span class="ad-visually-hidden" data-i18n="admin.col.actions">Actions</span></th></tr></thead>
+                                <tbody id="lostBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="ad-empty" id="lostEmpty" hidden data-i18n="admin.lostEmpty">No lost items match your search. Try other words or reset the filters.</p>
+                        <nav class="ad-pagination" id="lostPager" aria-label="Lost items pages" data-i18n-aria-label="admin.lostPages"></nav>
+                    </div>
+                </section>
+
+                <!-- ============ F. FOUND ITEMS ============ -->
+                <section class="ad-section" id="section-found-items" data-section-panel="found-items" aria-labelledby="h-found" hidden>
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-found" tabindex="-1" data-i18n="admin.section.found-items">Found Items</h2>
+                            <p data-i18n="admin.found.intro">Items handed in to the Lost &amp; Found office. Open a report to review, edit, archive, link or annotate it.</p>
+                        </div>
+                    </div>
+                    <div class="ad-store-note" role="note">
+                        <svg aria-hidden="true"><use href="#i-info"/></svg>
+                        <p><strong data-i18n="admin.store.lead">Demo data:</strong><span data-i18n="admin.store.text"> changes to these reports are saved only in this browser (localStorage).
+                        They are not sent to a server, not stored in a database and not visible to other users.</span></p>
+                        <button type="button" class="ad-btn ad-btn-sm ad-btn-outline" data-action="reset-reports" data-i18n="admin.resetReports">Reset demo reports</button>
+                    </div>
+                    <p class="ad-review-bar" id="foundReview"></p>
+                    <div class="ad-panel">
+                        <form class="ad-toolbar" data-table="found" role="search" aria-label="Filter found items" data-i18n-aria-label="admin.filterFound">
+                            <div class="ad-field ad-field-grow">
+                                <label for="foundSearch" data-i18n="admin.search">Search</label>
+                                <input type="search" id="foundSearch" name="q" placeholder="Name, reference, category or location…" data-i18n-placeholder="admin.searchReportsPlaceholder" autocomplete="off">
+                            </div>
+                            <div class="ad-field">
+                                <label for="foundCategory" data-i18n="admin.col.category">Category</label>
+                                <select id="foundCategory" name="category" data-category-select="name"><option value="all" data-i18n="admin.options.categories.all">All categories</option></select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="foundStatus" data-i18n="admin.col.status">Status</label>
+                                <select id="foundStatus" name="status" data-options="foundStatuses"></select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="foundReviewFilter" data-i18n="admin.review">Review</label>
+                                <select id="foundReviewFilter" name="review" data-options="reviewStates"></select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="foundShow" data-i18n="admin.show">Show</label>
+                                <select id="foundShow" name="show">
+                                    <option value="current" data-i18n="admin.show.current">Current reports</option>
+                                    <option value="archived" data-i18n="admin.show.archived">Archived reports</option>
+                                    <option value="all" data-i18n="admin.show.all">All reports</option>
+                                </select>
+                            </div>
+                            <div class="ad-field">
+                                <label for="foundSort" data-i18n="admin.sortBy">Sort by</label>
+                                <select id="foundSort" name="sort">
+                                    <option value="newest" data-i18n="admin.sort.newest">Newest first</option>
+                                    <option value="oldest" data-i18n="admin.sort.oldest">Oldest first</option>
+                                    <option value="name-asc" data-i18n="admin.sort.nameAsc">Item name A–Z</option>
+                                    <option value="name-desc" data-i18n="admin.sort.nameDesc">Item name Z–A</option>
+                                </select>
+                            </div>
+                            <div class="ad-field ad-field-date">
+                                <label for="foundFrom" data-i18n="admin.fromDate">From date</label>
+                                <input type="date" id="foundFrom" name="from">
+                            </div>
+                            <div class="ad-field ad-field-date">
+                                <label for="foundTo" data-i18n="admin.toDate">To date</label>
+                                <input type="date" id="foundTo" name="to">
+                            </div>
+                            <button type="reset" class="ad-btn ad-btn-ghost" data-i18n="admin.reset">Reset</button>
+                            <p class="ad-field-error ad-toolbar-error" id="foundDateError" role="alert" hidden></p>
+                        </form>
+                        <p class="ad-results-count" id="foundCount" aria-live="polite"></p>
+                        <div class="ad-table-wrap">
+                            <table class="ad-table">
+                                <caption class="ad-visually-hidden" data-i18n="admin.foundCaption">Found items (sample data)</caption>
+                                <thead><tr><th scope="col" data-i18n="admin.col.item">Item</th><th scope="col" data-i18n="admin.col.category">Category</th><th scope="col" data-i18n="admin.col.foundLocation">Found location</th><th scope="col" data-i18n="admin.col.reported">Reported</th><th scope="col" data-i18n="admin.col.status">Status</th><th scope="col"><span class="ad-visually-hidden" data-i18n="admin.col.actions">Actions</span></th></tr></thead>
+                                <tbody id="foundBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="ad-empty" id="foundEmpty" hidden data-i18n="admin.foundEmpty">No found items match your search. Try other words or reset the filters.</p>
+                        <nav class="ad-pagination" id="foundPager" aria-label="Found items pages" data-i18n-aria-label="admin.foundPages"></nav>
+                    </div>
+                </section>
+
+                <!-- ============ G. CLAIMS ============ -->
+                <section class="ad-section" id="section-claims" data-section-panel="claims" aria-labelledby="h-claims" hidden>
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-claims" tabindex="-1" data-i18n="admin.section.claims">Claims Management</h2>
+                            <p data-i18n="admin.claims.intro">Ownership claims submitted by students for found items.</p>
+                        </div>
+                    </div>
+                    <ul class="ad-status-summary" id="claimsSummary" aria-label="Claims by status (sample data)" data-i18n-aria-label="admin.claimsSummary"></ul>
+                    <div class="ad-panel">
+                        <form class="ad-toolbar" data-table="claims" role="search" aria-label="Filter claims" data-i18n-aria-label="admin.filterClaims">
+                            <div class="ad-field ad-field-grow">
+                                <label for="claimsSearch" data-i18n="admin.search">Search</label>
+                                <input type="search" id="claimsSearch" name="q" placeholder="Reference, item or student…" data-i18n-placeholder="admin.claimsPlaceholder" autocomplete="off">
+                            </div>
+                            <div class="ad-field">
+                                <label for="claimsStatus" data-i18n="admin.col.status">Status</label>
+                                <select id="claimsStatus" name="status" data-options="claimStatuses"></select>
+                            </div>
+                            <button type="reset" class="ad-btn ad-btn-ghost" data-i18n="admin.reset">Reset</button>
+                        </form>
+                        <p class="ad-results-count" id="claimsCount" aria-live="polite"></p>
+                        <div class="ad-table-wrap">
+                            <table class="ad-table">
+                                <caption class="ad-visually-hidden" data-i18n="admin.claimsCaption">Claims (sample data)</caption>
+                                <thead><tr><th scope="col" data-i18n="admin.col.reference">Reference</th><th scope="col" data-i18n="admin.col.claimedItem">Claimed item</th><th scope="col" data-i18n="admin.col.student">Student</th><th scope="col" data-i18n="admin.col.submitted">Submitted</th><th scope="col" data-i18n="admin.col.status">Status</th><th scope="col"><span class="ad-visually-hidden" data-i18n="admin.col.actions">Actions</span></th></tr></thead>
+                                <tbody id="claimsBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="ad-empty" id="claimsEmpty" hidden data-i18n="admin.claimsEmpty">No claims match your search. Try other words or reset the filters.</p>
+                        <nav class="ad-pagination" id="claimsPager" aria-label="Claims pages" data-i18n-aria-label="admin.claimsPages"></nav>
+                    </div>
+                </section>
+
+                <!-- ============ H. USERS ============ -->
+                <section class="ad-section" id="section-users" data-section-panel="users" aria-labelledby="h-users" hidden>
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-users" tabindex="-1" data-i18n="admin.section.users">Users</h2>
+                            <p data-i18n="admin.users.intro">Students who use the Lost &amp; Found system (fictional sample accounts).</p>
+                        </div>
+                    </div>
+                    <div class="ad-panel">
+                        <form class="ad-toolbar" data-table="users" role="search" aria-label="Filter users" data-i18n-aria-label="admin.filterUsers">
+                            <div class="ad-field ad-field-grow">
+                                <label for="usersSearch" data-i18n="admin.search">Search</label>
+                                <input type="search" id="usersSearch" name="q" placeholder="Name, email or student ID…" data-i18n-placeholder="admin.usersPlaceholder" autocomplete="off">
+                            </div>
+                            <div class="ad-field">
+                                <label for="usersStatus" data-i18n="admin.accountStatus">Account status</label>
+                                <select id="usersStatus" name="status" data-options="userStatuses"></select>
+                            </div>
+                            <button type="reset" class="ad-btn ad-btn-ghost" data-i18n="admin.reset">Reset</button>
+                        </form>
+                        <p class="ad-results-count" id="usersCount" aria-live="polite"></p>
+                        <div class="ad-table-wrap">
+                            <table class="ad-table">
+                                <caption class="ad-visually-hidden" data-i18n="admin.usersCaption">Users (sample data)</caption>
+                                <thead><tr><th scope="col" data-i18n="admin.col.student">Student</th><th scope="col" data-i18n="admin.col.email">Email</th><th scope="col" data-i18n="admin.col.studentId">Student ID</th><th scope="col" data-i18n="admin.col.reports">Reports</th><th scope="col" data-i18n="admin.col.account">Account</th><th scope="col"><span class="ad-visually-hidden" data-i18n="admin.col.actions">Actions</span></th></tr></thead>
+                                <tbody id="usersBody"></tbody>
+                            </table>
+                        </div>
+                        <p class="ad-empty" id="usersEmpty" hidden data-i18n="admin.usersEmpty">No users match your search. Try other words or reset the filters.</p>
+                        <nav class="ad-pagination" id="usersPager" aria-label="Users pages" data-i18n-aria-label="admin.usersPages"></nav>
+                    </div>
+                </section>
+
+                <!-- ============ I. REPORTS / ACTIVITY ============ -->
+                <section class="ad-section" id="section-reports" data-section-panel="reports" aria-labelledby="h-reports" hidden>
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-reports" tabindex="-1" data-i18n="admin.section.reports">Reports / Activity</h2>
+                            <p data-i18n="admin.reports.intro">Trends and recent events (sample data for demonstration).</p>
+                        </div>
+                    </div>
+
+                    <div class="ad-grid-2">
+                        <div class="ad-panel ad-panel-wide">
+                            <div class="ad-panel-head">
+                                <div>
+                                    <h3 id="adChartTitle" data-i18n="admin.chartTitle">Items reported per month</h3>
+                                    <p class="ad-panel-sub" data-i18n="admin.chartSub">July – December 2026 · sample data</p>
+                                </div>
+                                <button type="button" class="ad-link-btn" id="adChartToggle" aria-controls="adChartTable" aria-expanded="false">Show as table</button>
+                            </div>
+                            <ul class="ad-legend" aria-label="Legend" data-i18n-aria-label="admin.legend">
+                                <li><span class="ad-legend-swatch ad-series-lost"></span><span data-i18n="admin.lostItems">Lost items</span></li>
+                                <li><span class="ad-legend-swatch ad-series-found"></span><span data-i18n="admin.foundItems">Found items</span></li>
+                            </ul>
+                            <div class="ad-chart" id="adChart"></div>
+                            <div class="ad-chart-tooltip" id="adChartTooltip" role="status" hidden></div>
+                            <div class="ad-table-wrap" id="adChartTable" hidden></div>
+                        </div>
+
+                        <div class="ad-panel">
+                            <div class="ad-panel-head">
+                                <div>
+                                    <h3 data-i18n="admin.claimsByStatus">Claims by status</h3>
+                                    <p class="ad-panel-sub" data-i18n="admin.currentSampleClaims">Current sample claims</p>
+                                </div>
+                            </div>
+                            <ul class="ad-barlist" id="adClaimBars"></ul>
+                        </div>
+                    </div>
+
+                    <div class="ad-panel">
+                        <div class="ad-panel-head">
+                            <h3 data-i18n="admin.activityLog">Activity log</h3>
+                            <div class="ad-chips" role="group" aria-label="Filter activity" data-i18n-aria-label="admin.filterActivity">
+                                <button type="button" class="ad-chip" data-activity="all" aria-pressed="true" data-i18n="admin.chip.all">All</button>
+                                <button type="button" class="ad-chip" data-activity="report" aria-pressed="false" data-i18n="admin.chip.reports">Reports</button>
+                                <button type="button" class="ad-chip" data-activity="claim" aria-pressed="false" data-i18n="admin.chip.claims">Claims</button>
+                                <button type="button" class="ad-chip" data-activity="status" aria-pressed="false" data-i18n="admin.chip.status">Status updates</button>
+                            </div>
+                        </div>
+                        <ol class="ad-timeline" id="adTimeline" aria-live="polite"></ol>
+                    </div>
+                </section>
+
+                <!-- ============ J. SETTINGS ============ -->
+                <section class="ad-section" id="section-settings" data-section-panel="settings" aria-labelledby="h-settings" hidden>
+                    <div class="ad-section-head">
+                        <div>
+                            <h2 id="h-settings" tabindex="-1" data-i18n="admin.section.settings">Settings</h2>
+                            <p data-i18n="admin.settings.intro">Dashboard preferences are saved in this browser only. Profile details come from the university account system.</p>
+                        </div>
+                    </div>
+
+                    <form id="adSettingsForm" class="ad-settings" novalidate>
+                        <fieldset class="ad-panel">
+                            <legend data-i18n="admin.profileLegend">Administrator profile</legend>
+                            <p class="ad-fieldset-note"><span class="ad-backend-tag"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="admin.requiresBackend">Requires backend</span></span><span data-i18n="admin.profileNote"> Profile details cannot be edited in this demo.</span></p>
+                            <div class="ad-form-grid">
+                                <div class="ad-field"><label for="setName" data-i18n="admin.fullName">Full name</label><input id="setName" type="text" value="Administrator" data-i18n-value="admin.adminName" disabled></div>
+                                <div class="ad-field"><label for="setEmail" data-i18n="admin.email">Email</label><input id="setEmail" type="email" value="admin@example.edu" disabled></div>
+                                <div class="ad-field"><label for="setRole" data-i18n="admin.role">Role</label><input id="setRole" type="text" value="Lost &amp; Found administrator" data-i18n-value="admin.roleValue" disabled></div>
+                                <div class="ad-field"><label for="setOffice" data-i18n="admin.officeLabel">Office</label><input id="setOffice" type="text" value="Lost &amp; Found Office" data-i18n-value="admin.office" disabled></div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="ad-panel">
+                            <legend data-i18n="admin.prefsLegend">Dashboard preferences</legend>
+                            <div class="ad-form-grid">
+                                <div class="ad-field">
+                                    <label for="setStart" data-i18n="admin.startPage">Start page</label>
+                                    <select id="setStart" name="startSection">
+                                        <option value="dashboard" data-i18n="admin.section.dashboard">Dashboard</option>
+                                        <option value="lost-items" data-i18n="admin.section.lost-items">Lost Items</option>
+                                        <option value="found-items" data-i18n="admin.section.found-items">Found Items</option>
+                                        <option value="claims" data-i18n="admin.section.claims">Claims Management</option>
+                                        <option value="users" data-i18n="admin.section.users">Users</option>
+                                        <option value="reports" data-i18n="admin.section.reports">Reports / Activity</option>
+                                    </select>
+                                </div>
+                                <div class="ad-field">
+                                    <label for="setPageSize" data-i18n="admin.rowsPerPage">Rows per page</label>
+                                    <select id="setPageSize" name="pageSize">
+                                        <option value="5">5</option>
+                                        <option value="8">8</option>
+                                        <option value="10">10</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <label class="ad-check"><input type="checkbox" name="compact" id="setCompact"> <span data-i18n="admin.compact">Compact table rows</span></label>
+                        </fieldset>
+
+                        <fieldset class="ad-panel">
+                            <legend data-i18n="admin.notifLegend">Notification preferences</legend>
+                            <p class="ad-fieldset-note"><span class="ad-backend-tag"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="admin.requiresBackend">Requires backend</span></span><span data-i18n="admin.notifPrefNote"> Choices are remembered here, but email alerts are not sent in this demo.</span></p>
+                            <label class="ad-check"><input type="checkbox" name="notifyLost"> <span data-i18n="admin.notify.lost">New lost item reports</span></label>
+                            <label class="ad-check"><input type="checkbox" name="notifyFound"> <span data-i18n="admin.notify.found">New found item reports</span></label>
+                            <label class="ad-check"><input type="checkbox" name="notifyClaims"> <span data-i18n="admin.notify.claims">New claims submitted</span></label>
+                            <label class="ad-check"><input type="checkbox" name="notifyDigest"> <span data-i18n="admin.notify.digest">Daily summary email</span></label>
+                        </fieldset>
+
+                        <div class="ad-form-actions">
+                            <button type="button" class="ad-btn ad-btn-ghost" id="adSettingsReset" data-i18n="admin.restoreDefaults">Restore defaults</button>
+                            <button type="submit" class="ad-btn ad-btn-primary" data-i18n="admin.savePrefs">Save preferences</button>
+                        </div>
+                        <p class="ad-form-status" id="adSettingsStatus" role="status"></p>
+                    </form>
+                </section>
+            </main>
+
+            <footer class="ad-footer">
+                <p><strong data-i18n="common.appName">Smart Campus Lost &amp; Found</strong> · <span data-i18n="common.university">OSTİM Technical University</span> · <span data-i18n="admin.footerDemo">Admin dashboard (demo)</span></p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Shared details dialog (items, claims, users, logout) -->
+    <dialog class="ad-dialog" id="adDialog" aria-labelledby="adDialogTitle">
+        <div class="ad-dialog-head">
+            <div>
+                <p class="ad-dialog-kicker" id="adDialogKicker"></p>
+                <h2 id="adDialogTitle"></h2>
+            </div>
+            <button type="button" class="ad-icon-btn" id="adDialogClose" aria-label="Close" data-i18n-aria-label="admin.close">
+                <svg aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+        </div>
+        <p class="ad-dialog-status" id="adDialogStatus" role="status" aria-live="polite" tabindex="-1" hidden></p>
+        <div class="ad-dialog-body" id="adDialogBody"></div>
+        <div class="ad-dialog-foot" id="adDialogFoot"></div>
+    </dialog>
+
+    <div class="ad-toast" id="adToast" role="status" aria-live="polite" hidden></div>
+
+    <script src="i18n.js"></script>
+    <script src="categories.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>

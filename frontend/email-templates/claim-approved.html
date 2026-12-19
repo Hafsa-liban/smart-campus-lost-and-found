@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<!--
+  SCRUM-38 email template: Email 2 - Claim Approved
+  Smart Campus Lost & Found System, OSTIM Technical University.
+  Subject line: Your claim has been approved: {{item_name}}
+
+  Placeholders use double curly braces, for example {{student_name}}.
+  See email-templates/README.md for the full list.
+  The logo uses a relative path so the template previews locally. Before sending
+  real emails, replace it with the absolute URL of the hosted logo.
+  Design only: this file does not send email.
+-->
+<title>Your claim has been approved: {{item_name}}</title>
+<style>
+  body { margin:0; padding:0; width:100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+  table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+  img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; }
+  a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }
+  @media screen and (max-width: 620px) {
+    .container { width:100% !important; }
+    .px { padding-left:20px !important; padding-right:20px !important; }
+    .hero-title { font-size:22px !important; line-height:28px !important; }
+    .brand-text { display:none !important; }
+    .kv-label, .kv-value { display:block !important; width:auto !important; }
+    .kv-label { padding-bottom:0 !important; border-bottom:0 !important; }
+    .kv-value { padding-top:2px !important; }
+    .btn-table { width:100% !important; }
+    .btn-link { display:block !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#fcf7f7;">
+  <!-- Preheader: preview text shown in the inbox list, hidden in the email -->
+  <div style="display:none; max-height:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#fcf7f7;">Your claim for {{item_name}} is approved. Bring your student ID to collect it.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#fcf7f7;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px; background-color:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; border-collapse:separate; overflow:hidden;">
+
+          <!-- Header: logo and system name -->
+          <tr>
+            <td class="px" style="padding:20px 32px; background-color:#FFFFFF;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="middle">
+                    <img src="../images/ostim-logo.png" width="140" height="57" alt="OSTİM Technical University" style="display:block; width:140px; height:auto; max-width:140px;">
+                  </td>
+                  <td class="brand-text" align="right" valign="middle" style="font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#64748B;">
+                    <strong style="color:#14213D;">Smart Campus</strong><br>Lost &amp; Found
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr><td height="4" style="height:4px; line-height:4px; font-size:4px; background-color:#2EC4B6;">&nbsp;</td></tr>
+
+          <!-- Title band -->
+          <tr>
+            <td class="px" style="padding:28px 32px; background-color:#14213D;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;">
+                <tr>
+                  <td style="padding:5px 12px; background-color:#2EC4B6; border-radius:999px; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:16px; font-weight:bold; letter-spacing:0.5px; text-transform:uppercase; color:#14213D;">&#10003; Claim approved</td>
+                </tr>
+              </table>
+              <h1 class="hero-title" style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:26px; line-height:32px; font-weight:bold; color:#FFFFFF;">Your claim has been approved</h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td class="px" style="padding:32px 32px 28px;">
+<p style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#1E293B;">Hello {{student_name}},</p>
+<p style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#1E293B;">Good news: we have reviewed your claim and confirmed that the item below belongs to you. It is ready for you to collect.</p>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px; background-color:#fcf7f7; border:1px solid #E2E8F0; border-radius:10px; border-collapse:separate;">
+                <tr>
+                  <td colspan="2" class="kv-title" style="padding:14px 16px 10px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:16px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#64748B;">Approved claim</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Item</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{item_name}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Category</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{item_category}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Found at</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{found_location}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Claim reference</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{claim_reference}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Approved on</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{approval_date}}</td>
+                </tr>
+              </table>
+<h2 style="margin:28px 0 12px; font-family:Arial, Helvetica, sans-serif; font-size:17px; line-height:24px; color:#14213D;">How to collect your item</h2>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px; background-color:#fcf7f7; border:1px solid #E2E8F0; border-radius:10px; border-collapse:separate;">
+                <tr>
+                  <td colspan="2" class="kv-title" style="padding:14px 16px 10px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:16px; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:#64748B;">Collection details</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Where</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{collection_location}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">When</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{collection_hours}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Collect by</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; border-bottom:1px solid #E2E8F0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;">{{collection_deadline}}</td>
+                </tr>
+                <tr>
+                  <td class="kv-label" width="38%" valign="top" style="padding:12px 16px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#64748B;">Instructions</td>
+                  <td class="kv-value" valign="top" style="padding:12px 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D;"><span style="font-weight:normal; color:#1E293B;">{{collection_instructions}}</span></td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px;">
+                <tr>
+                  <td style="padding:16px 18px; background-color:#FFF4DB; border-left:4px solid #8A5A00; border-radius:0 8px 8px 0; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:23px; color:#1E293B;">
+                    <strong style="display:block; margin:0 0 4px; color:#14213D;">Bring your university student ID</strong>
+                    You must show your OSTİM Technical University student ID card when you collect the item. Please also have your claim reference <strong style='white-space:nowrap;'>{{claim_reference}}</strong> ready.
+                  </td>
+                </tr>
+              </table>
+<p style="margin:0 0 16px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:24px; color:#1E293B;">If you cannot collect the item by {{collection_deadline}}, please contact the Lost &amp; Found office before that date.</p>
+
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="btn-table" style="margin:8px 0 28px;">
+                <tr>
+                  <td align="center" bgcolor="#2EC4B6" style="background-color:#2EC4B6; border-radius:8px;">
+                    <a href="{{claim_status_url}}" class="btn-link" style="display:inline-block; padding:14px 28px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:bold; color:#14213D; text-decoration:none; border-radius:8px;">View claim details</a>
+                  </td>
+                </tr>
+              </table>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0; border-top:1px solid #E2E8F0;">
+                <tr>
+                  <td style="padding:20px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:22px; color:#64748B;">
+                    <strong style="color:#14213D;">Need help?</strong> Contact the Lost &amp; Found office and quote your claim reference.<br>
+                    Office: {{office_location}}<br>
+                    Opening hours: {{office_hours}}<br>
+                    Email: <a href="mailto:{{office_email}}" style="color:#14213D; font-weight:bold; text-decoration:underline;">{{office_email}}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+
+        <!-- Footer -->
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px; max-width:600px;">
+          <tr>
+            <td class="px" align="center" style="padding:20px 32px 8px; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:19px; color:#64748B;">
+              <strong style="color:#14213D;">Smart Campus Lost &amp; Found</strong> &middot; OSTİM Technical University<br>
+              You are receiving this email because a claim was submitted with your university email address.<br>
+              This is an automated message. Please do not reply to this email.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

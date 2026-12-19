@@ -1,0 +1,114 @@
+ <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="search.pageTitle">Search Items | Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="lost-page">
+
+    <div class="page-lang">
+        <select class="lang-select" data-lang-select
+                aria-label="Select language" data-i18n-aria-label="lang.label">
+            <option value="en" lang="en">English</option>
+            <option value="tr" lang="tr">Türkçe</option>
+        </select>
+    </div>
+
+    <main class="lost-container">
+
+        <header>
+
+            <h1 data-i18n="common.smartCampus">Smart Campus</h1>
+
+            <h2 data-i18n="common.systemName">Lost & Found System</h2>
+
+            <p data-i18n="search.intro">Search for Lost and Found Items</p>
+
+        </header>
+
+        <section class="search-section">
+
+            <h3 data-i18n="search.findTitle">Find an Item</h3>
+
+            <label for="searchInput" data-i18n="search.byName">Search by Item Name</label>
+
+            <input
+
+                type="text"
+
+                id="searchInput"
+
+                placeholder="e.g. Black wallet, phone, keys" data-i18n-placeholder="search.placeholder">
+
+            <label for="categoryFilter" data-i18n="search.byCategory">Filter by Category</label>
+
+            <!-- Categories come from categories.js; values are the English category names -->
+            <select id="categoryFilter" data-category-select="name">
+
+                <option value="all" data-i18n="search.allCategories">All Categories</option>
+
+            </select>
+
+            <label for="typeFilter" data-i18n="search.itemType">Item Type</label>
+
+            <select id="typeFilter">
+
+                <option value="all" data-i18n="search.typeAll">Lost and Found</option>
+
+                <option value="Lost" data-i18n="search.typeLost">Lost Items</option>
+
+                <option value="Found" data-i18n="search.typeFound">Found Items</option>
+
+            </select>
+
+            <button type="button" id="searchButton" data-i18n="search.searchButton">
+
+                Search Items
+
+            </button>
+
+            <button type="button" id="resetButton" data-i18n="search.resetButton">
+
+                Reset Filters
+
+            </button>
+
+        </section>
+
+        <section class="results-section">
+
+            <h3 data-i18n="search.resultsTitle">Search Results</h3>
+
+            <div id="resultsContainer">
+
+                <p data-i18n="search.prompt">Enter your search details to find items.</p>
+
+            </div>
+
+        </section>
+
+        <footer data-i18n="common.developedBy">
+
+            Developed by Skill Up
+
+        </footer>
+
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="categories.js"></script>
+    <script src="search.js"></script>
+
+</body>
+
+</html>          

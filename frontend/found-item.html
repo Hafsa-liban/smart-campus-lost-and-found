@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title data-i18n="found.pageTitle">Report a Found Item | Smart Campus</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="lost-page">
+
+    <div class="page-lang">
+        <select class="lang-select" data-lang-select
+                aria-label="Select language" data-i18n-aria-label="lang.label">
+            <option value="en" lang="en">English</option>
+            <option value="tr" lang="tr">Türkçe</option>
+        </select>
+    </div>
+
+    <main class="lost-container">
+
+        <header>
+
+            <h1 data-i18n="common.smartCampus">Smart Campus</h1>
+
+            <h2 data-i18n="common.systemName">Lost & Found System</h2>
+
+            <p data-i18n="found.intro">Report an Item You Have Found</p>
+
+        </header>
+
+        <form id="foundItemForm">
+
+            <h3 data-i18n="report.aboutItem">About the Item</h3>
+
+            <label for="itemName" data-i18n="report.itemName">Item Name *</label>
+
+            <input type="text" id="itemName" required
+
+                   placeholder="e.g. Black wallet" data-i18n-placeholder="report.itemNamePlaceholder">
+
+            <label for="category" data-i18n="report.category">Category *</label>
+
+            <!-- Categories come from categories.js (GET /api/categories, with a built-in
+                 fallback). Option values are category IDs, sent as category_id. -->
+            <select id="category" name="category_id" required data-category-select="id">
+
+                <option value="" data-i18n="report.selectCategory">Select a category</option>
+
+            </select>
+
+            <label for="description" data-i18n="report.description">Description</label>
+
+            <textarea id="description"
+
+                placeholder="Color, brand, size or other details" data-i18n-placeholder="found.descriptionPlaceholder"></textarea>
+
+            <label for="photo" data-i18n="report.photo">Upload Photo (Optional)</label>
+
+            <input type="file" id="photo" accept="image/*">
+
+            <h3 data-i18n="report.whereWhen">Where and When?</h3>
+
+            <label for="dateFound" data-i18n="found.date">Date Found *</label>
+
+            <input type="date" id="dateFound" required>
+
+            <label for="timeFound" data-i18n="report.time">Approximate Time</label>
+
+            <input type="time" id="timeFound">
+
+            <label for="location" data-i18n="found.location">Found Location *</label>
+
+            <input type="text" id="location" required
+
+                   placeholder="Building, room or campus area" data-i18n-placeholder="report.locationPlaceholder">
+
+            <h3 data-i18n="report.contactDetails">Contact Details</h3>
+
+            <label for="fullName" data-i18n="report.fullName">Full Name *</label>
+
+            <input type="text" id="fullName" required
+
+                   placeholder="Enter your full name" data-i18n-placeholder="report.fullNamePlaceholder">
+
+            <label for="phone" data-i18n="report.phone">Phone Number</label>
+
+            <input type="tel" id="phone"
+
+                   placeholder="e.g. +90 5XX XXX XX XX" data-i18n-placeholder="report.phonePlaceholder">
+
+            <label for="email" data-i18n="report.email">Email Address</label>
+
+            <input type="email" id="email"
+
+                   placeholder="Enter your email" data-i18n-placeholder="report.emailPlaceholder">
+
+            <label for="studentId" data-i18n="report.studentId">Student / Staff ID</label>
+
+            <input type="text" id="studentId"
+
+                   placeholder="Enter your university ID" data-i18n-placeholder="report.studentIdPlaceholder">
+
+            <h3 data-i18n="found.additionalInfo">Additional Information</h3>
+
+            <label for="extraDetails" data-i18n="found.additionalDetails">Additional Details</label>
+
+            <textarea id="extraDetails"
+
+                placeholder="Where did you find the item? Any other useful information?" data-i18n-placeholder="found.additionalPlaceholder"></textarea>
+
+            <div class="agreement">
+
+                <input type="checkbox" id="agreement" required>
+                <label for="agreement" data-i18n="report.agreement">
+
+                    I confirm this information is accurate.
+
+                </label>
+
+            </div>
+
+            <button type="submit" data-i18n="found.submit">Submit Found Item Report</button>
+
+            <button type="reset" data-i18n="report.reset">Reset Form</button>
+
+        </form>
+
+        <footer data-i18n="common.developedBy">
+
+            Developed by Skill Up
+
+        </footer>
+
+    </main>
+
+    <script src="i18n.js"></script>
+    <script src="categories.js"></script>
+    <script src="found-item.js"></script>
+
+</body>
+
+</html>
